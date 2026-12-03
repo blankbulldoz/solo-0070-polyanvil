@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>系数砧 · 精确多项式引擎</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><span class="mark">∑</span><div><h1>系数砧</h1><p>有限域多项式计算工作面</p></div><span class="tag">精确整数运算</span></header>
+<main><nav id="operations" aria-label="计算类型"></nav><section class="work"><article class="panel input"><div class="section-head"><h2>计算输入</h2><button id="sample">恢复样例</button></div><label for="prime">素数域特征 p</label><input id="prime" type="number" min="2" max="1009"><label for="arguments">参数（JSON，系数从常数项开始）</label><textarea id="arguments" spellcheck="false"></textarea><button class="primary" id="run">执行计算 <span>→</span></button><p id="status" role="status"></p><div class="note">零多项式为 []。域中整数按 p 归约，凭证包含规范输入与完整计算证据。</div></article>
+<article class="panel result"><div class="section-head"><h2>运算结果</h2><span id="identity">等待计算</span></div><div id="result" class="empty">执行计算后展示标准形、余式或过程证据。</div><div class="actions"><button id="pin" disabled>设为对照基准</button><button id="download" disabled>导出凭证</button></div></article></section>
+<section class="panel evidence"><div class="section-head"><h2>凭证复算与对照</h2><span id="baseline">未设置基准</span></div><div class="actions"><label class="file">选择计算凭证<input type="file" id="upload" accept="application/json,.json"></label><button id="compare" disabled>与当前结果对照</button></div><pre id="comparison">可选择凭证进行复算，或将当前结果设为对照基准。</pre></section></main><script type="module" src="/app.js"></script></body></html>

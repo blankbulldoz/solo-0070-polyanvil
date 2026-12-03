@@ -1,0 +1,345 @@
+{
+  "name": "系数砧 PolyAnvil",
+  "project_shape": "fullstack",
+  "modules": [
+    {
+      "id": "field",
+      "name": "域及表示",
+      "responsibility": "域特征、逆元、规范系数与次数",
+      "paths": [
+        "polyanvil/algebra/field.py",
+        "polyanvil/algebra/poly.py",
+        "polyanvil/algebra/errors.py"
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "name": "基础运算",
+      "responsibility": "多项式系数加减、乘积及次数下降证据",
+      "paths": [
+        "polyanvil/algebra/add.py",
+        "polyanvil/algebra/multiply.py",
+        "polyanvil/algebra/divide.py"
+      ]
+    },
+    {
+      "id": "structure",
+      "name": "结构计算",
+      "responsibility": "扩展公因式与导数确定代数结构",
+      "paths": [
+        "polyanvil/algebra/gcd.py",
+        "polyanvil/algebra/derivative.py"
+      ]
+    },
+    {
+      "id": "sampling",
+      "name": "点值与重建",
+      "responsibility": "沿坐标求值、逐点建立插值基",
+      "paths": [
+        "polyanvil/algebra/evaluate.py",
+        "polyanvil/algebra/interpolate.py"
+      ]
+    },
+    {
+      "id": "modular",
+      "name": "余式环",
+      "responsibility": "模归约、二进制幂与互素模合并",
+      "paths": [
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/algebra/power.py",
+        "polyanvil/algebra/crt.py"
+      ]
+    },
+    {
+      "id": "service",
+      "name": "服务计算",
+      "responsibility": "解析规范请求、整理结果证据与操作样例",
+      "paths": [
+        "polyanvil/service/inputs.py",
+        "polyanvil/service/points.py",
+        "polyanvil/service/congruences.py",
+        "polyanvil/service/engine.py",
+        "polyanvil/service/samples.py",
+        "polyanvil/operations/basic.py",
+        "polyanvil/operations/division.py",
+        "polyanvil/operations/euclid.py",
+        "polyanvil/operations/evaluation.py",
+        "polyanvil/operations/reconstruct.py",
+        "polyanvil/operations/multiplicity.py",
+        "polyanvil/operations/residue_power.py",
+        "polyanvil/operations/congruence.py",
+        "polyanvil/operations/normalization.py"
+      ]
+    },
+    {
+      "id": "proof",
+      "name": "计算凭证",
+      "responsibility": "规范身份、复算与两份结果的比较",
+      "paths": [
+        "polyanvil/proof/identity.py",
+        "polyanvil/proof/receipt.py",
+        "polyanvil/proof/verify.py",
+        "polyanvil/proof/compare.py"
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "服务接口",
+      "responsibility": "JSON 解码、路由、状态码与静态内容",
+      "paths": [
+        "polyanvil/web/jsonio.py",
+        "polyanvil/web/routes.py",
+        "polyanvil/web/server.py",
+        "polyanvil/__main__.py"
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "计算工作面",
+      "responsibility": "样例选择、计算、凭证导出与对照",
+      "paths": [
+        "polyanvil/web/static/index.html",
+        "polyanvil/web/static/style.css",
+        "polyanvil/web/static/app.js",
+        "polyanvil/web/static/render.js",
+        "polyanvil/web/static/client.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "normalize",
+      "name": "系数规范化",
+      "entry": "POST /anvil/v1/run · normalize",
+      "success": "等价系数产生相同凭证",
+      "failure": "非素数域被拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk normalize",
+      "steps": [
+        "POST /anvil/v1/run · normalize",
+        "规范形必须同时决定次数与内容身份",
+        "等价系数产生相同凭证"
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "name": "加减乘",
+      "entry": "POST /anvil/v1/run · arithmetic",
+      "success": "输出精确和差积",
+      "failure": "非整数系数拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "arithmetic",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk arithmetic",
+      "steps": [
+        "POST /anvil/v1/run · arithmetic",
+        "零与消项要求结果重新规范",
+        "输出精确和差积"
+      ]
+    },
+    {
+      "id": "divide",
+      "name": "带余除法",
+      "entry": "POST /anvil/v1/run · divide",
+      "success": "商余式共同验证恒等式",
+      "failure": "零除式拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "arithmetic",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk divide",
+      "steps": [
+        "POST /anvil/v1/run · divide",
+        "每步次数下降才保证余式界",
+        "商余式共同验证恒等式"
+      ]
+    },
+    {
+      "id": "gcd",
+      "name": "扩展公因式",
+      "entry": "POST /anvil/v1/run · gcd",
+      "success": "首一公因式及线性组合",
+      "failure": "无效系数拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "arithmetic",
+        "structure",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk gcd",
+      "steps": [
+        "POST /anvil/v1/run · gcd",
+        "公因式首一化时两个见证同样缩放",
+        "首一公因式及线性组合"
+      ]
+    },
+    {
+      "id": "evaluate",
+      "name": "多点求值",
+      "entry": "POST /anvil/v1/run · evaluate",
+      "success": "重复坐标保留顺序并给出同值",
+      "failure": "空点组拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "sampling",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk evaluate",
+      "steps": [
+        "POST /anvil/v1/run · evaluate",
+        "坐标按域归约，结果行对齐原位置",
+        "重复坐标保留顺序并给出同值"
+      ]
+    },
+    {
+      "id": "interpolate",
+      "name": "点值重建",
+      "entry": "POST /anvil/v1/run · interpolate",
+      "success": "次数界内唯一多项式及修正",
+      "failure": "归约后重叠坐标拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "arithmetic",
+        "sampling",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk interpolate",
+      "steps": [
+        "POST /anvil/v1/run · interpolate",
+        "已处理坐标处的基为零才能维持旧约束",
+        "次数界内唯一多项式及修正"
+      ]
+    },
+    {
+      "id": "multiplicity",
+      "name": "重因子识别",
+      "entry": "POST /anvil/v1/run · multiplicity",
+      "success": "区分导数为零与重复",
+      "failure": "超次数输入拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "structure",
+        "arithmetic",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk multiplicity",
+      "steps": [
+        "POST /anvil/v1/run · multiplicity",
+        "特征改变导数，公因式须结合常量状态解释",
+        "区分导数为零与重复"
+      ]
+    },
+    {
+      "id": "power",
+      "name": "余式幂",
+      "entry": "POST /anvil/v1/run · power",
+      "success": "按位前缀余式展示",
+      "failure": "常数模拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "arithmetic",
+        "modular",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk power",
+      "steps": [
+        "POST /anvil/v1/run · power",
+        "每次乘积后的归约必须保留同余",
+        "按位前缀余式展示"
+      ]
+    },
+    {
+      "id": "crt",
+      "name": "互素模合并",
+      "entry": "POST /anvil/v1/run · crt",
+      "success": "合并结果满足每项同余",
+      "failure": "共享因子模拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "arithmetic",
+        "structure",
+        "modular",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk crt",
+      "steps": [
+        "POST /anvil/v1/run · crt",
+        "模首一化和校验共同决定互素合并",
+        "合并结果满足每项同余"
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "凭证复算",
+      "entry": "POST /anvil/v1/verify",
+      "success": "原凭证通过",
+      "failure": "改动公因式但未改输入时拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk verify",
+      "steps": [
+        "POST /anvil/v1/verify",
+        "凭证格式和真实计算必须一致",
+        "原凭证通过"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "凭证对照",
+      "entry": "POST /anvil/v1/compare",
+      "success": "显示域变化及实际结果差异",
+      "failure": "不同类型凭证拒绝",
+      "module_ids": [
+        "transport",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk compare",
+      "steps": [
+        "POST /anvil/v1/compare",
+        "双方需独立复算并明确比较域",
+        "显示域变化及实际结果差异"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "state_machine",
+      "capacity",
+      "policy_rules",
+      "lineage",
+      "export_freeze",
+      "snapshot_consistency",
+      "idempotency",
+      "error_propagation"
+    ]
+  }
+}

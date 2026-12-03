@@ -1,0 +1,837 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "基础设施",
+  "project_subdirection": "计算引擎",
+  "supported_task_types": [
+    "功能开发",
+    "代码重构",
+    "功能优化",
+    "质量保障",
+    "技术讨论"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "现有余式、公因式、点值和域原语提供新代数计算入口",
+      "source_anchors": [
+        "polyanvil/algebra/crt.py",
+        "polyanvil/algebra/gcd.py",
+        "polyanvil/algebra/divide.py",
+        "polyanvil/service/congruences.py",
+        "polyanvil/algebra/interpolate.py",
+        "polyanvil/algebra/evaluate.py",
+        "polyanvil/service/points.py",
+        "polyanvil/operations/multiplicity.py",
+        "polyanvil/algebra/derivative.py",
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/algebra/power.py",
+        "polyanvil/algebra/field.py",
+        "polyanvil/algebra/poly.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "十一条生产工作流通过，无已确认的困难级现存缺陷",
+      "source_anchors": [
+        "README.md",
+        "polyanvil/service/engine.py"
+      ]
+    },
+    "代码重构": {
+      "status": "supported",
+      "reason": "带余除法在多层计算中的证据使用各异，存在清晰分层边界",
+      "source_anchors": [
+        "polyanvil/algebra/divide.py",
+        "polyanvil/algebra/gcd.py",
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/algebra/crt.py",
+        "polyanvil/operations/division.py",
+        "polyanvil/operations/euclid.py",
+        "polyanvil/proof/receipt.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "点值及模幂流程允许按新的约束与工作量组织",
+      "source_anchors": [
+        "polyanvil/algebra/interpolate.py",
+        "polyanvil/algebra/evaluate.py",
+        "polyanvil/service/points.py",
+        "polyanvil/operations/reconstruct.py",
+        "polyanvil/algebra/power.py",
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/operations/residue_power.py",
+        "polyanvil/algebra/divide.py",
+        "polyanvil/algebra/multiply.py",
+        "polyanvil/operations/evaluation.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "unsupported",
+      "reason": "标准库服务没有已经确认的代数迁移目标",
+      "source_anchors": [
+        "README.md",
+        "polyanvil/service/engine.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "公因式、余式、模运算具有独立代数判据",
+      "source_anchors": [
+        "polyanvil/algebra/gcd.py",
+        "polyanvil/algebra/divide.py",
+        "polyanvil/operations/euclid.py",
+        "polyanvil/operations/residue_power.py"
+      ]
+    },
+    "项目维护": {
+      "status": "unsupported",
+      "reason": "现有运行文档已覆盖实际接口，暂无独立困难维护交付",
+      "source_anchors": [
+        "README.md",
+        "polyanvil/service/engine.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "规范形与余式的计算成本取决于输入稀疏度及模结构",
+      "source_anchors": [
+        "polyanvil/algebra/multiply.py",
+        "polyanvil/algebra/divide.py",
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/algebra/power.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "unsupported",
+      "reason": "目前拒绝路径均属预期，未发现可诊断异常事件",
+      "source_anchors": [
+        "README.md",
+        "polyanvil/service/engine.py"
+      ]
+    },
+    "部署运维": {
+      "status": "unsupported",
+      "reason": "无外部依赖的单机服务，暂无困难级代数部署场景",
+      "source_anchors": [
+        "README.md",
+        "polyanvil/service/engine.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "unsupported",
+      "reason": "当前独立结果均归于代数功能、质量保障、结构或讨论",
+      "source_anchors": [
+        "README.md",
+        "polyanvil/service/engine.py"
+      ]
+    }
+  },
+  "entities": [
+    {
+      "id": "field",
+      "label": "素数域",
+      "invariants": [
+        "域特征限定系数运算和逆元"
+      ]
+    },
+    {
+      "id": "polynomial",
+      "label": "标准多项式",
+      "invariants": [
+        "系数已归约且最高有效项非零"
+      ]
+    },
+    {
+      "id": "division",
+      "label": "除法证据",
+      "invariants": [
+        "原式等于商乘除式加余式"
+      ]
+    },
+    {
+      "id": "bezout",
+      "label": "线性组合",
+      "invariants": [
+        "U A + V B 等于首一公因式"
+      ]
+    },
+    {
+      "id": "point",
+      "label": "采样点",
+      "invariants": [
+        "坐标在同一域解释"
+      ]
+    },
+    {
+      "id": "basis",
+      "label": "插值基",
+      "invariants": [
+        "在已处理坐标为零"
+      ]
+    },
+    {
+      "id": "quotient_ring",
+      "label": "余式环",
+      "invariants": [
+        "余式次数严格小于模次数"
+      ]
+    },
+    {
+      "id": "constraint",
+      "label": "模约束",
+      "invariants": [
+        "余式对应指定模理想"
+      ]
+    },
+    {
+      "id": "receipt",
+      "label": "计算凭证",
+      "invariants": [
+        "身份由规范输入与结果决定"
+      ]
+    },
+    {
+      "id": "comparison",
+      "label": "对照",
+      "invariants": [
+        "两份同类型凭证已复算"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "polynomial",
+      "states": [
+        "raw",
+        "normalized",
+        "rejected"
+      ],
+      "transitions": [
+        "raw->normalized",
+        "raw->rejected"
+      ],
+      "invariants": [
+        "字段值与次数界校验后才能得到规范形"
+      ]
+    },
+    {
+      "subject": "division",
+      "states": [
+        "active",
+        "reduced"
+      ],
+      "transitions": [
+        "active->active",
+        "active->reduced"
+      ],
+      "invariants": [
+        "每轮次数严格下降"
+      ]
+    },
+    {
+      "subject": "basis",
+      "states": [
+        "empty",
+        "extending",
+        "complete"
+      ],
+      "transitions": [
+        "empty->extending",
+        "extending->extending",
+        "extending->complete"
+      ],
+      "invariants": [
+        "每次修正保留旧点值"
+      ]
+    },
+    {
+      "subject": "constraint",
+      "states": [
+        "pending",
+        "merged",
+        "rejected"
+      ],
+      "transitions": [
+        "pending->merged",
+        "pending->rejected"
+      ],
+      "invariants": [
+        "共享因子拒绝互素合并"
+      ]
+    },
+    {
+      "subject": "receipt",
+      "states": [
+        "provided",
+        "verified",
+        "rejected"
+      ],
+      "transitions": [
+        "provided->verified",
+        "provided->rejected"
+      ],
+      "invariants": [
+        "复算比对完整内容"
+      ]
+    },
+    {
+      "subject": "quotient_ring",
+      "states": [
+        "initial",
+        "prefix",
+        "complete"
+      ],
+      "transitions": [
+        "initial->prefix",
+        "prefix->prefix",
+        "prefix->complete",
+        "initial->complete"
+      ],
+      "invariants": [
+        "每条前缀余式均满足次数界"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "状态机",
+      "occupied_by": [
+        "state_machine"
+      ],
+      "available": true
+    },
+    {
+      "family": "容量边界",
+      "occupied_by": [
+        "capacity"
+      ],
+      "available": true
+    },
+    {
+      "family": "数据校验",
+      "occupied_by": [
+        "policy_rules"
+      ],
+      "available": true
+    },
+    {
+      "family": "版本化与审计",
+      "occupied_by": [
+        "lineage"
+      ],
+      "available": true
+    },
+    {
+      "family": "导出与冻结",
+      "occupied_by": [
+        "export_freeze"
+      ],
+      "available": true
+    },
+    {
+      "family": "快照一致性",
+      "occupied_by": [
+        "snapshot_consistency"
+      ],
+      "available": true
+    },
+    {
+      "family": "幂等与去重",
+      "occupied_by": [
+        "idempotency"
+      ],
+      "available": true
+    },
+    {
+      "family": "错误传播",
+      "occupied_by": [
+        "error_propagation"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "field",
+      "anchor": "域逆元",
+      "entry": "polyanvil/algebra/field.py",
+      "distinct_outcome": "域元素归约及逆元",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "standard",
+      "anchor": "系数表示",
+      "entry": "polyanvil/algebra/poly.py",
+      "distinct_outcome": "零与次数规范",
+      "mechanism": "idempotency"
+    },
+    {
+      "id": "product",
+      "anchor": "乘积",
+      "entry": "polyanvil/algebra/multiply.py",
+      "distinct_outcome": "卷积与次数",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "division",
+      "anchor": "带余除法",
+      "entry": "polyanvil/algebra/divide.py",
+      "distinct_outcome": "逐次消项与余式",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "bezout",
+      "anchor": "公因式",
+      "entry": "polyanvil/algebra/gcd.py",
+      "distinct_outcome": "首一公因式及见证",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "sample",
+      "anchor": "点值",
+      "entry": "polyanvil/algebra/evaluate.py",
+      "distinct_outcome": "多点求值",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "basis",
+      "anchor": "插值",
+      "entry": "polyanvil/algebra/interpolate.py",
+      "distinct_outcome": "逐点修正",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "multiplicity",
+      "anchor": "形式导数",
+      "entry": "polyanvil/operations/multiplicity.py",
+      "distinct_outcome": "特征相关的重因子判读",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "modular",
+      "anchor": "模环",
+      "entry": "polyanvil/algebra/quotient.py",
+      "distinct_outcome": "余式乘积",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "power",
+      "anchor": "模幂过程",
+      "entry": "polyanvil/algebra/power.py",
+      "distinct_outcome": "指数前缀余式",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "constraint",
+      "anchor": "模综合",
+      "entry": "polyanvil/algebra/crt.py",
+      "distinct_outcome": "互素条件和合并前缀",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "receipt",
+      "anchor": "凭证身份",
+      "entry": "polyanvil/proof/receipt.py",
+      "distinct_outcome": "完整规范输入与结果冻结",
+      "mechanism": "export_freeze"
+    },
+    {
+      "id": "verify",
+      "anchor": "凭证复算",
+      "entry": "polyanvil/proof/verify.py",
+      "distinct_outcome": "复算结果匹配或拒绝",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "compare",
+      "anchor": "结果对照",
+      "entry": "polyanvil/proof/compare.py",
+      "distinct_outcome": "域及结果变化",
+      "mechanism": "error_propagation"
+    },
+    {
+      "id": "point-input",
+      "anchor": "坐标验证",
+      "entry": "polyanvil/service/points.py",
+      "distinct_outcome": "域内坐标唯一性",
+      "mechanism": "policy_rules"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "normalize",
+      "description": "规范形必须同时决定次数与内容身份。原系数长度不等于规范次数",
+      "observable_failure": "非素数域被拒绝"
+    },
+    {
+      "workflow_id": "arithmetic",
+      "description": "零与消项要求结果重新规范。高次项相抵或与零相乘",
+      "observable_failure": "非整数系数拒绝"
+    },
+    {
+      "workflow_id": "divide",
+      "description": "每步次数下降才保证余式界。非首一除式需域逆元",
+      "observable_failure": "零除式拒绝"
+    },
+    {
+      "workflow_id": "gcd",
+      "description": "公因式首一化时两个见证同样缩放。两个零输入无首一公因式",
+      "observable_failure": "无效系数拒绝"
+    },
+    {
+      "workflow_id": "evaluate",
+      "description": "坐标按域归约，结果行对齐原位置。不同整数可代表同域坐标",
+      "observable_failure": "空点组拒绝"
+    },
+    {
+      "workflow_id": "interpolate",
+      "description": "已处理坐标处的基为零才能维持旧约束。归约后碰撞使基的逆元不存在",
+      "observable_failure": "归约后重叠坐标拒绝"
+    },
+    {
+      "workflow_id": "multiplicity",
+      "description": "特征改变导数，公因式须结合常量状态解释。特征导致整组导数项消失",
+      "observable_failure": "超次数输入拒绝"
+    },
+    {
+      "workflow_id": "power",
+      "description": "每次乘积后的归约必须保留同余。指数零与零底数的单位元定义",
+      "observable_failure": "常数模拒绝"
+    },
+    {
+      "workflow_id": "crt",
+      "description": "模首一化和校验共同决定互素合并。共享因子会使逆元条件失效",
+      "observable_failure": "共享因子模拒绝"
+    },
+    {
+      "workflow_id": "verify",
+      "description": "凭证格式和真实计算必须一致。摘要相同不足以证明实际运算",
+      "observable_failure": "改动公因式但未改输入时拒绝"
+    },
+    {
+      "workflow_id": "compare",
+      "description": "双方需独立复算并明确比较域。不同域下相同数组含义不同",
+      "observable_failure": "不同类型凭证拒绝"
+    }
+  ],
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {},
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "prompt_anchors": [
+    {
+      "id": "D1",
+      "task_type": "功能开发",
+      "capability_family": "代数计算与校验",
+      "subject": "模约束",
+      "state": "共享因子",
+      "invariant": "共同模约束的兼容性",
+      "observable": "模合并结果与冲突证据",
+      "primary_mechanism": "policy_rules",
+      "extension_seam_id": "constraint",
+      "workflow_ids": [
+        "crt"
+      ],
+      "source_anchors": [
+        "polyanvil/algebra/crt.py",
+        "polyanvil/algebra/gcd.py",
+        "polyanvil/algebra/divide.py",
+        "polyanvil/service/congruences.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/algebra/crt.py",
+          "polyanvil/algebra/gcd.py",
+          "polyanvil/algebra/divide.py",
+          "polyanvil/service/congruences.py"
+        ],
+        "functions": []
+      }
+    },
+    {
+      "id": "D2",
+      "task_type": "功能开发",
+      "capability_family": "代数计算与校验",
+      "subject": "高阶点约束",
+      "state": "归约后的同坐标",
+      "invariant": "局部展开系数必须符合域特征",
+      "observable": "高阶插值与局部校验",
+      "primary_mechanism": "state_machine",
+      "extension_seam_id": "basis",
+      "workflow_ids": [
+        "interpolate"
+      ],
+      "source_anchors": [
+        "polyanvil/algebra/interpolate.py",
+        "polyanvil/algebra/evaluate.py",
+        "polyanvil/algebra/crt.py",
+        "polyanvil/service/points.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/algebra/interpolate.py",
+          "polyanvil/algebra/evaluate.py",
+          "polyanvil/algebra/crt.py",
+          "polyanvil/service/points.py"
+        ],
+        "functions": []
+      }
+    },
+    {
+      "id": "D3",
+      "task_type": "功能开发",
+      "capability_family": "代数计算与校验",
+      "subject": "重复因子",
+      "state": "导数为零",
+      "invariant": "正特征下因子重数仍可恢复",
+      "observable": "因子及乘积证据",
+      "primary_mechanism": "policy_rules",
+      "extension_seam_id": "multiplicity",
+      "workflow_ids": [
+        "multiplicity"
+      ],
+      "source_anchors": [
+        "polyanvil/operations/multiplicity.py",
+        "polyanvil/algebra/derivative.py",
+        "polyanvil/algebra/gcd.py",
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/algebra/power.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/operations/multiplicity.py",
+          "polyanvil/algebra/derivative.py",
+          "polyanvil/algebra/gcd.py",
+          "polyanvil/algebra/quotient.py",
+          "polyanvil/algebra/power.py"
+        ],
+        "functions": []
+      }
+    },
+    {
+      "id": "D4",
+      "task_type": "功能开发",
+      "capability_family": "代数计算与校验",
+      "subject": "线性递推关系",
+      "state": "有限观测序列",
+      "invariant": "候选关系与留出预测的约束一致",
+      "observable": "阶数及歧义",
+      "primary_mechanism": "capacity",
+      "extension_seam_id": "modular",
+      "workflow_ids": [
+        "power"
+      ],
+      "source_anchors": [
+        "polyanvil/algebra/field.py",
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/algebra/power.py",
+        "polyanvil/algebra/poly.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/algebra/field.py",
+          "polyanvil/algebra/quotient.py",
+          "polyanvil/algebra/power.py",
+          "polyanvil/algebra/poly.py"
+        ],
+        "functions": []
+      }
+    },
+    {
+      "id": "O1",
+      "task_type": "功能优化",
+      "capability_family": "代数计算与校验",
+      "subject": "点值重建",
+      "state": "含错值与次数界",
+      "invariant": "可行结果符合足够约束",
+      "observable": "重建、误差及歧义",
+      "primary_mechanism": "state_machine",
+      "extension_seam_id": "basis",
+      "workflow_ids": [
+        "interpolate"
+      ],
+      "source_anchors": [
+        "polyanvil/algebra/interpolate.py",
+        "polyanvil/algebra/evaluate.py",
+        "polyanvil/service/points.py",
+        "polyanvil/operations/reconstruct.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/algebra/interpolate.py",
+          "polyanvil/algebra/evaluate.py",
+          "polyanvil/service/points.py",
+          "polyanvil/operations/reconstruct.py"
+        ],
+        "functions": []
+      }
+    },
+    {
+      "id": "O2",
+      "task_type": "功能优化",
+      "capability_family": "代数计算与校验",
+      "subject": "模幂前缀",
+      "state": "同底数多指数",
+      "invariant": "每个余式与实际前缀对应",
+      "observable": "共享计算结果和预算证据",
+      "primary_mechanism": "lineage",
+      "extension_seam_id": "power",
+      "workflow_ids": [
+        "power"
+      ],
+      "source_anchors": [
+        "polyanvil/algebra/power.py",
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/operations/residue_power.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/algebra/power.py",
+          "polyanvil/algebra/quotient.py",
+          "polyanvil/operations/residue_power.py"
+        ],
+        "functions": []
+      }
+    },
+    {
+      "id": "O3",
+      "task_type": "功能优化",
+      "capability_family": "代数计算与校验",
+      "subject": "多点计算",
+      "state": "重复坐标",
+      "invariant": "规范坐标还原原输入位置",
+      "observable": "批量求值结果与工作量",
+      "primary_mechanism": "policy_rules",
+      "extension_seam_id": "sample",
+      "workflow_ids": [
+        "evaluate"
+      ],
+      "source_anchors": [
+        "polyanvil/algebra/evaluate.py",
+        "polyanvil/algebra/divide.py",
+        "polyanvil/algebra/multiply.py",
+        "polyanvil/operations/evaluation.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/algebra/evaluate.py",
+          "polyanvil/algebra/divide.py",
+          "polyanvil/algebra/multiply.py",
+          "polyanvil/operations/evaluation.py"
+        ],
+        "functions": []
+      }
+    },
+    {
+      "id": "Q1",
+      "task_type": "质量保障",
+      "capability_family": "代数计算与校验",
+      "subject": "公因式及余式",
+      "state": "零与小特征",
+      "invariant": "整除和线性组合同时验证",
+      "observable": "独立枚举及变形执行",
+      "primary_mechanism": "lineage",
+      "extension_seam_id": "bezout",
+      "workflow_ids": [
+        "gcd"
+      ],
+      "source_anchors": [
+        "polyanvil/algebra/gcd.py",
+        "polyanvil/algebra/divide.py",
+        "polyanvil/operations/euclid.py",
+        "polyanvil/operations/residue_power.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/algebra/gcd.py",
+          "polyanvil/algebra/divide.py",
+          "polyanvil/operations/euclid.py",
+          "polyanvil/operations/residue_power.py"
+        ],
+        "functions": []
+      }
+    },
+    {
+      "id": "T1",
+      "task_type": "技术讨论",
+      "capability_family": "代数计算与校验",
+      "subject": "稀疏度与余式",
+      "state": "不同输入次数",
+      "invariant": "表示选择保留规范结果及证据",
+      "observable": "可复核的表示决策",
+      "primary_mechanism": "capacity",
+      "extension_seam_id": "product",
+      "workflow_ids": [
+        "power"
+      ],
+      "source_anchors": [
+        "polyanvil/algebra/multiply.py",
+        "polyanvil/algebra/divide.py",
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/algebra/power.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/algebra/multiply.py",
+          "polyanvil/algebra/divide.py",
+          "polyanvil/algebra/quotient.py",
+          "polyanvil/algebra/power.py"
+        ],
+        "functions": []
+      }
+    },
+    {
+      "id": "R1",
+      "task_type": "代码重构",
+      "capability_family": "代数计算与校验",
+      "subject": "复合计算",
+      "state": "嵌套除法与公开轨迹",
+      "invariant": "已有证据的粒度和顺序保持",
+      "observable": "责任边界及兼容证据",
+      "primary_mechanism": "state_machine",
+      "extension_seam_id": "division",
+      "workflow_ids": [
+        "divide"
+      ],
+      "source_anchors": [
+        "polyanvil/algebra/divide.py",
+        "polyanvil/algebra/gcd.py",
+        "polyanvil/algebra/quotient.py",
+        "polyanvil/algebra/crt.py",
+        "polyanvil/operations/division.py",
+        "polyanvil/operations/euclid.py",
+        "polyanvil/proof/receipt.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "polyanvil/algebra/divide.py",
+          "polyanvil/algebra/gcd.py",
+          "polyanvil/algebra/quotient.py",
+          "polyanvil/algebra/crt.py",
+          "polyanvil/operations/division.py",
+          "polyanvil/operations/euclid.py",
+          "polyanvil/proof/receipt.py"
+        ],
+        "functions": []
+      }
+    }
+  ]
+}

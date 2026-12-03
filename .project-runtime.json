@@ -1,0 +1,59 @@
+{
+  "language": "Python + HTML/CSS/JavaScript",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".js",
+    ".css"
+  ],
+  "build_command": "python3 -m compileall -q polyanvil examples",
+  "run_command": "python3 -m polyanvil",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "normalize",
+      "command": "python3 -m examples.walk normalize"
+    },
+    {
+      "workflow_id": "arithmetic",
+      "command": "python3 -m examples.walk arithmetic"
+    },
+    {
+      "workflow_id": "divide",
+      "command": "python3 -m examples.walk divide"
+    },
+    {
+      "workflow_id": "gcd",
+      "command": "python3 -m examples.walk gcd"
+    },
+    {
+      "workflow_id": "evaluate",
+      "command": "python3 -m examples.walk evaluate"
+    },
+    {
+      "workflow_id": "interpolate",
+      "command": "python3 -m examples.walk interpolate"
+    },
+    {
+      "workflow_id": "multiplicity",
+      "command": "python3 -m examples.walk multiplicity"
+    },
+    {
+      "workflow_id": "power",
+      "command": "python3 -m examples.walk power"
+    },
+    {
+      "workflow_id": "crt",
+      "command": "python3 -m examples.walk crt"
+    },
+    {
+      "workflow_id": "verify",
+      "command": "python3 -m examples.walk verify"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "python3 -m examples.walk compare"
+    }
+  ]
+}
