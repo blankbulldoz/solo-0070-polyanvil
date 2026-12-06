@@ -51,6 +51,17 @@
       ]
     },
     {
+      "id": "recurrence",
+      "name": "线性递推恢复",
+      "responsibility": "有限连续样本的最低阶齐次递推候选空间、留出全候选筛选、远期预测同异值与预算未判定",
+      "paths": [
+        "polyanvil/algebra/recurrence.py",
+        "polyanvil/operations/recurrence.py",
+        "examples/recurrence_demo.py",
+        "tests/test_recurrence.py"
+      ]
+    },
+    {
       "id": "service",
       "name": "服务计算",
       "responsibility": "解析规范请求、整理结果证据与操作样例",
@@ -68,6 +79,7 @@
         "polyanvil/operations/multiplicity.py",
         "polyanvil/operations/residue_power.py",
         "polyanvil/operations/congruence.py",
+        "polyanvil/operations/recurrence.py",
         "polyanvil/operations/normalization.py"
       ]
     },
@@ -268,6 +280,29 @@
         "POST /anvil/v1/run · power",
         "每次乘积后的归约必须保留同余",
         "按位前缀余式展示"
+      ]
+    },
+    {
+      "id": "recurrence",
+      "name": "线性递推恢复",
+      "entry": "POST /anvil/v1/run · recurrence",
+      "success": "区分不存在关系、最低阶唯一与同阶多组，并完成留出全候选筛选和远期预测同异值证明",
+      "failure": "非素数域、空样本、越界阶数、目标早于观测段、非法预算被拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "arithmetic",
+        "modular",
+        "recurrence",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk recurrence",
+      "steps": [
+        "训练前缀按阶高斯消元确定最低阶与完整候选空间",
+        "留出样本作为线性约束筛选全部最低阶候选并记录逐条残差",
+        "多相容候选经关系多项式余式幂预测指定远处位置，区分同值与异值",
+        "候选空间超过预算时给出 undetermined 台账"
       ]
     },
     {
