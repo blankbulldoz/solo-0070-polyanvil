@@ -1,0 +1,51 @@
+{
+  "_evidence": {
+    "bug_class": "identity_holds_but_remainder_degree_wrong",
+    "title": "恒等式成立但余式次数恰好等于除式次数（精确除法格的最小越界）",
+    "description": "真解 r=0；变异令 r'=b、q'=q−1，a=bq'+r' 仍成立，deg r'=deg b 违反严格小于。",
+    "expected_constraints": [
+      "DIV_REMAINDER_BOUND"
+    ],
+    "source_receipt_id": "f53a9539e2895ba2f8cc784d395127d7465c92c95264935af90f477e5cbf51f2",
+    "note": "由 verification/mutations.py 的同一变异构造器从真实服务正确产物生成；运行 python3 -m verification.runner locate --case 本文件 可定位约束。"
+  },
+  "p": 2,
+  "operation": "divide",
+  "arguments": {
+    "a": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "b": [
+      1,
+      1
+    ]
+  },
+  "result": {
+    "identity": true,
+    "quotient": [
+      0,
+      0,
+      1
+    ],
+    "remainder": [
+      1,
+      1
+    ],
+    "remainder_bound": true,
+    "steps": [
+      {
+        "factor": 1,
+        "power_offset": 2,
+        "remaining_degree": 1
+      },
+      {
+        "factor": 1,
+        "power_offset": 0,
+        "remaining_degree": -1
+      }
+    ]
+  }
+}

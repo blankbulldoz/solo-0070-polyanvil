@@ -1,0 +1,66 @@
+{
+  "_evidence": {
+    "bug_class": "prefix_wrong_but_final_correct",
+    "title": "最后前缀错误而 result.residue 正确（题述标准形态）",
+    "description": "steps[-1] 被替换而顶层 residue 未动；P_FINAL_LINK 直接定位 result.residue 与 steps[-1].residue 的不一致。",
+    "expected_constraints": [
+      "P_FINAL_LINK",
+      "P_PREFIX_CHAIN"
+    ],
+    "source_receipt_id": "5115052c4f38cc1df44539267bc936d328e0d359a8eb1f876023b33b38ef0fca",
+    "note": "由 verification/mutations.py 的同一变异构造器从真实服务正确产物生成；运行 python3 -m verification.runner locate --case 本文件 可定位约束。"
+  },
+  "p": 5,
+  "operation": "power",
+  "arguments": {
+    "base": [
+      0,
+      1
+    ],
+    "modulus": [
+      2,
+      0,
+      1
+    ],
+    "exponent": 17
+  },
+  "result": {
+    "residue": [
+      0,
+      1
+    ],
+    "steps": [
+      {
+        "bit": 1,
+        "residue": [
+          0,
+          1
+        ]
+      },
+      {
+        "bit": 0,
+        "residue": [
+          3
+        ]
+      },
+      {
+        "bit": 0,
+        "residue": [
+          4
+        ]
+      },
+      {
+        "bit": 0,
+        "residue": [
+          1
+        ]
+      },
+      {
+        "bit": 1,
+        "residue": [
+          1
+        ]
+      }
+    ]
+  }
+}

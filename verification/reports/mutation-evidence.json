@@ -1,0 +1,1893 @@
+{
+  "generated_at": "2026-12-06T18:18:04Z",
+  "evidence": [
+    {
+      "mid": "M1-DIV-identity-ok-bad-degree-oversized",
+      "bug_class": "identity_holds_but_remainder_degree_wrong",
+      "bug_class_zh": "恒等式成立但余式次数错误",
+      "title": "恒等式成立但余式次数越界（加 b·x^deg b 的自洽错误分解）",
+      "description": "q'=q−x^deg b, r'=r+b·x^deg b：系数恒等式原样成立，但 deg r'=2deg b，DIV_IDENTITY 通过而 DIV_REMAINDER_BOUND 必须失败。",
+      "p": 3,
+      "operation": "divide",
+      "expected_codes": [
+        "DIV_REMAINDER_BOUND"
+      ],
+      "require_code_ok": [
+        "DIV_IDENTITY"
+      ],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "DIV_REMAINDER_BOUND",
+        "DIV_REPORTED_FLAGS",
+        "DIV_TRACE_SIGNATURE"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "DIV_REMAINDER_BOUND",
+        "constraint_title": "余式次数严格界",
+        "locate_hint": "remainder_degree 与 divisor_degree",
+        "message": "余式次数错误：deg r=2 不小于 deg b=1，余式未真正归约",
+        "evidence": {
+          "remainder_degree": 2,
+          "divisor_degree": 1,
+          "remainder": [
+            1,
+            1,
+            2
+          ],
+          "quotient": [
+            1,
+            0,
+            2
+          ]
+        }
+      },
+      "mutation_report": {
+        "operation": "divide",
+        "p": 3,
+        "arguments": {
+          "a": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "b": [
+            1,
+            2
+          ]
+        },
+        "ok": false,
+        "failure_count": 3,
+        "findings": [
+          {
+            "code": "DIV_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且系数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "DIV_CANONICAL",
+            "ok": true,
+            "message": "商与余式系数均在域内且无尾部零",
+            "evidence": {}
+          },
+          {
+            "code": "DIV_IDENTITY",
+            "ok": true,
+            "message": "逐系数核验 a = b·q + r 成立",
+            "evidence": {
+              "coefficient_count": 4
+            }
+          },
+          {
+            "code": "DIV_REMAINDER_BOUND",
+            "ok": false,
+            "message": "余式次数错误：deg r=2 不小于 deg b=1，余式未真正归约",
+            "evidence": {
+              "remainder_degree": 2,
+              "divisor_degree": 1,
+              "remainder": [
+                1,
+                1,
+                2
+              ],
+              "quotient": [
+                1,
+                0,
+                2
+              ]
+            }
+          },
+          {
+            "code": "DIV_REPORTED_FLAGS",
+            "ok": false,
+            "message": "服务自报布尔标志与独立关系判定不一致（标志可能来自旧结果或谎报）",
+            "evidence": {
+              "reported_identity": true,
+              "reported_remainder_bound": true,
+              "independent_identity": true,
+              "independent_remainder_bound": false
+            }
+          },
+          {
+            "code": "DIV_TRACE_SIGNATURE",
+            "ok": false,
+            "message": "步骤签名与商系数不对应（证据轨迹可能被篡改或与结果脱节）",
+            "evidence": {
+              "first_mismatch_step": 1,
+              "expected_signature": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "claimed_signature": [
+                [
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "signature_lengths": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "code": "DIV_TRACE_DEGREE",
+            "ok": true,
+            "message": "每步 remaining_degree 与独立消项轨迹逐点一致",
+            "evidence": {
+              "remaining_degrees": [
+                2,
+                1,
+                0
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mid": "M1-DIV-identity-ok-bad-degree-boundary",
+      "bug_class": "identity_holds_but_remainder_degree_wrong",
+      "bug_class_zh": "恒等式成立但余式次数错误",
+      "title": "恒等式成立但余式次数恰好等于除式次数（精确除法格的最小越界）",
+      "description": "真解 r=0；变异令 r'=b、q'=q−1，a=bq'+r' 仍成立，deg r'=deg b 违反严格小于。",
+      "p": 2,
+      "operation": "divide",
+      "expected_codes": [
+        "DIV_REMAINDER_BOUND"
+      ],
+      "require_code_ok": [
+        "DIV_IDENTITY"
+      ],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "DIV_REMAINDER_BOUND",
+        "DIV_REPORTED_FLAGS",
+        "DIV_TRACE_SIGNATURE"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "DIV_REMAINDER_BOUND",
+        "constraint_title": "余式次数严格界",
+        "locate_hint": "remainder_degree 与 divisor_degree",
+        "message": "余式次数错误：deg r=1 不小于 deg b=1，余式未真正归约",
+        "evidence": {
+          "remainder_degree": 1,
+          "divisor_degree": 1,
+          "remainder": [
+            1,
+            1
+          ],
+          "quotient": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "mutation_report": {
+        "operation": "divide",
+        "p": 2,
+        "arguments": {
+          "a": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "b": [
+            1,
+            1
+          ]
+        },
+        "ok": false,
+        "failure_count": 3,
+        "findings": [
+          {
+            "code": "DIV_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且系数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "DIV_CANONICAL",
+            "ok": true,
+            "message": "商与余式系数均在域内且无尾部零",
+            "evidence": {}
+          },
+          {
+            "code": "DIV_IDENTITY",
+            "ok": true,
+            "message": "逐系数核验 a = b·q + r 成立",
+            "evidence": {
+              "coefficient_count": 4
+            }
+          },
+          {
+            "code": "DIV_REMAINDER_BOUND",
+            "ok": false,
+            "message": "余式次数错误：deg r=1 不小于 deg b=1，余式未真正归约",
+            "evidence": {
+              "remainder_degree": 1,
+              "divisor_degree": 1,
+              "remainder": [
+                1,
+                1
+              ],
+              "quotient": [
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "DIV_REPORTED_FLAGS",
+            "ok": false,
+            "message": "服务自报布尔标志与独立关系判定不一致（标志可能来自旧结果或谎报）",
+            "evidence": {
+              "reported_identity": true,
+              "reported_remainder_bound": true,
+              "independent_identity": true,
+              "independent_remainder_bound": false
+            }
+          },
+          {
+            "code": "DIV_TRACE_SIGNATURE",
+            "ok": false,
+            "message": "步骤签名与商系数不对应（证据轨迹可能被篡改或与结果脱节）",
+            "evidence": {
+              "first_mismatch_step": 1,
+              "expected_signature": [
+                [
+                  2,
+                  1
+                ]
+              ],
+              "claimed_signature": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "signature_lengths": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "code": "DIV_TRACE_DEGREE",
+            "ok": true,
+            "message": "每步 remaining_degree 与独立消项轨迹逐点一致",
+            "evidence": {
+              "remaining_degrees": [
+                1,
+                -1
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mid": "M2-GCD-divides-but-not-maximal-constant",
+      "bug_class": "common_divisor_but_not_maximal",
+      "bug_class_zh": "公因式能整除但并非最大",
+      "title": "声明 gcd 降级为常数 1：整除成立但最大性失败（穷举枚举定位真 G）",
+      "description": "(a,b)=(G·x, G·(x+1))，真 gcd=G=[2,0,1]；声称 g=1 仍整除两者，枚举全部首一公因式后 G_MAXIMAL_ENUM 必须给出 best=G 的次数证据。",
+      "p": 3,
+      "operation": "gcd",
+      "expected_codes": [
+        "G_MAXIMAL_ENUM"
+      ],
+      "require_code_ok": [
+        "G_DIVIDES_A",
+        "G_DIVIDES_B",
+        "G_MONIC"
+      ],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "G_BEZOUT",
+        "G_REPORTED_FLAGS",
+        "G_TRACE_FINAL",
+        "G_MAXIMAL_ENUM"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "G_MAXIMAL_ENUM",
+        "constraint_title": "穷举最大性",
+        "locate_hint": "枚举找到的更高次公因式 best 及其次数",
+        "message": "穷举 4 个首一公因式：声明 gcd 次数 0，枚举最大次数 2",
+        "evidence": {
+          "common_divisor_count": 4,
+          "claimed_gcd": [
+            1
+          ],
+          "claimed_degree": 0,
+          "best_gcd": [
+            2,
+            0,
+            1
+          ],
+          "best_degree": 2,
+          "higher_common_divisors": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "common_divisors_not_dividing_claimed": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "mutation_report": {
+        "operation": "gcd",
+        "p": 3,
+        "arguments": {
+          "a": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "b": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        "ok": false,
+        "failure_count": 4,
+        "findings": [
+          {
+            "code": "G_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且系数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "G_CANONICAL",
+            "ok": true,
+            "message": "g/u/v 系数规范",
+            "evidence": {
+              "gcd": [
+                1
+              ],
+              "u": [
+                2
+              ],
+              "v": [
+                1
+              ]
+            }
+          },
+          {
+            "code": "G_MONIC",
+            "ok": true,
+            "message": "声明 gcd 首一（deg=0）",
+            "evidence": {
+              "gcd": [
+                1
+              ],
+              "degree": 0
+            }
+          },
+          {
+            "code": "G_DIVIDES_A",
+            "ok": true,
+            "message": "g | a（自检除法余式为零，商=[0, 2, 0, 1]）",
+            "evidence": {}
+          },
+          {
+            "code": "G_DIVIDES_B",
+            "ok": true,
+            "message": "g | b（自检除法余式为零，商=[2, 2, 1, 1]）",
+            "evidence": {}
+          },
+          {
+            "code": "G_BEZOUT",
+            "ok": false,
+            "message": "贝祖恒等式不成立：u·a+v·b 与声明 gcd 不一致",
+            "evidence": {
+              "index": 0,
+              "expected_coeff": 1,
+              "actual_coeff": 2,
+              "expected": [
+                1
+              ],
+              "actual": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "G_REPORTED_FLAGS",
+            "ok": false,
+            "message": "服务自报 combination/divides 与独立判定不符（标志可能来自旧结果）",
+            "evidence": {
+              "reported_combination": true,
+              "reported_divides": true,
+              "independent_bezout": false,
+              "independent_divides": true
+            }
+          },
+          {
+            "code": "G_TRACE_CHAIN",
+            "ok": true,
+            "message": "2 条欧几里得历史全部满足 left=q·right+r 且余式界成立",
+            "evidence": {}
+          },
+          {
+            "code": "G_TRACE_FINAL",
+            "ok": false,
+            "message": "轨迹终点与声明 gcd 不衔接",
+            "evidence": {
+              "terminal_left": [
+                1,
+                0,
+                2
+              ],
+              "terminal_right": [],
+              "claimed_gcd": [
+                1
+              ],
+              "monic_terminal": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "G_MAXIMAL_ENUM",
+            "ok": false,
+            "message": "穷举 4 个首一公因式：声明 gcd 次数 0，枚举最大次数 2",
+            "evidence": {
+              "common_divisor_count": 4,
+              "claimed_gcd": [
+                1
+              ],
+              "claimed_degree": 0,
+              "best_gcd": [
+                2,
+                0,
+                1
+              ],
+              "best_degree": 2,
+              "higher_common_divisors": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "common_divisors_not_dividing_claimed": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mid": "M2-GCD-divides-but-not-maximal-proper-factor",
+      "bug_class": "common_divisor_but_not_maximal",
+      "bug_class_zh": "公因式能整除但并非最大",
+      "title": "声明 gcd 换成真 gcd 的真因子 x+1",
+      "description": "g'=x+1 是 a,b 的真公因式但 deg1 < 真 gcd deg2；最大性枚举与贝祖核验同时定位问题。",
+      "p": 3,
+      "operation": "gcd",
+      "expected_codes": [
+        "G_MAXIMAL_ENUM",
+        "G_BEZOUT"
+      ],
+      "require_code_ok": [
+        "G_DIVIDES_A",
+        "G_DIVIDES_B",
+        "G_MONIC"
+      ],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "G_BEZOUT",
+        "G_REPORTED_FLAGS",
+        "G_TRACE_FINAL",
+        "G_MAXIMAL_ENUM"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "G_BEZOUT",
+        "constraint_title": "贝祖线性组合",
+        "locate_hint": "系数下标 i：(u·a+v·b)[i] 与 g[i] 第一处不一致",
+        "message": "贝祖恒等式不成立：u·a+v·b 与声明 gcd 不一致",
+        "evidence": {
+          "index": 0,
+          "expected_coeff": 1,
+          "actual_coeff": 2,
+          "expected": [
+            1,
+            1
+          ],
+          "actual": [
+            2,
+            0,
+            1
+          ]
+        }
+      },
+      "mutation_report": {
+        "operation": "gcd",
+        "p": 3,
+        "arguments": {
+          "a": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "b": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        "ok": false,
+        "failure_count": 4,
+        "findings": [
+          {
+            "code": "G_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且系数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "G_CANONICAL",
+            "ok": true,
+            "message": "g/u/v 系数规范",
+            "evidence": {
+              "gcd": [
+                1,
+                1
+              ],
+              "u": [
+                2
+              ],
+              "v": [
+                1
+              ]
+            }
+          },
+          {
+            "code": "G_MONIC",
+            "ok": true,
+            "message": "声明 gcd 首一（deg=1）",
+            "evidence": {
+              "gcd": [
+                1,
+                1
+              ],
+              "degree": 1
+            }
+          },
+          {
+            "code": "G_DIVIDES_A",
+            "ok": true,
+            "message": "g | a（自检除法余式为零，商=[0, 2, 1]）",
+            "evidence": {}
+          },
+          {
+            "code": "G_DIVIDES_B",
+            "ok": true,
+            "message": "g | b（自检除法余式为零，商=[2, 0, 1]）",
+            "evidence": {}
+          },
+          {
+            "code": "G_BEZOUT",
+            "ok": false,
+            "message": "贝祖恒等式不成立：u·a+v·b 与声明 gcd 不一致",
+            "evidence": {
+              "index": 0,
+              "expected_coeff": 1,
+              "actual_coeff": 2,
+              "expected": [
+                1,
+                1
+              ],
+              "actual": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "G_REPORTED_FLAGS",
+            "ok": false,
+            "message": "服务自报 combination/divides 与独立判定不符（标志可能来自旧结果）",
+            "evidence": {
+              "reported_combination": true,
+              "reported_divides": true,
+              "independent_bezout": false,
+              "independent_divides": true
+            }
+          },
+          {
+            "code": "G_TRACE_CHAIN",
+            "ok": true,
+            "message": "2 条欧几里得历史全部满足 left=q·right+r 且余式界成立",
+            "evidence": {}
+          },
+          {
+            "code": "G_TRACE_FINAL",
+            "ok": false,
+            "message": "轨迹终点与声明 gcd 不衔接",
+            "evidence": {
+              "terminal_left": [
+                1,
+                0,
+                2
+              ],
+              "terminal_right": [],
+              "claimed_gcd": [
+                1,
+                1
+              ],
+              "monic_terminal": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "G_MAXIMAL_ENUM",
+            "ok": false,
+            "message": "穷举 4 个首一公因式：声明 gcd 次数 1，枚举最大次数 2",
+            "evidence": {
+              "common_divisor_count": 4,
+              "claimed_gcd": [
+                1,
+                1
+              ],
+              "claimed_degree": 1,
+              "best_gcd": [
+                2,
+                0,
+                1
+              ],
+              "best_degree": 2,
+              "higher_common_divisors": [
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ],
+              "common_divisors_not_dividing_claimed": [
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mid": "M2-GCD-gf5-oracle-not-maximal",
+      "bug_class": "common_divisor_but_not_maximal",
+      "bug_class_zh": "公因式能整除但并非最大",
+      "title": "GF(5) 大次数判据层：真因子冒充 gcd，独立递归欧几里得否决",
+      "description": "GF(5) 无法穷举；独立递归欧几里得得到 G5=[2,3,1]，与声称的 [1,1] 不同，G_MAXIMAL_ORACLE 给出系数级差异。",
+      "p": 5,
+      "operation": "gcd",
+      "expected_codes": [
+        "G_MAXIMAL_ORACLE"
+      ],
+      "require_code_ok": [
+        "G_DIVIDES_A",
+        "G_DIVIDES_B",
+        "G_MONIC"
+      ],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "G_BEZOUT",
+        "G_REPORTED_FLAGS",
+        "G_TRACE_FINAL",
+        "G_MAXIMAL_ORACLE"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "G_MAXIMAL_ORACLE",
+        "constraint_title": "独立欧几里得最大性",
+        "locate_hint": "oracle_gcd 与 result.gcd 的系数差异",
+        "message": "独立欧几里得第二意见与声明 gcd 不同：声明值不是最大公因式",
+        "evidence": {
+          "oracle_gcd": [
+            2,
+            3,
+            1
+          ],
+          "claimed_gcd": [
+            1,
+            1
+          ],
+          "index": 0,
+          "expected_coeff": 2,
+          "actual_coeff": 1,
+          "expected": [
+            2,
+            3,
+            1
+          ],
+          "actual": [
+            1,
+            1
+          ]
+        }
+      },
+      "mutation_report": {
+        "operation": "gcd",
+        "p": 5,
+        "arguments": {
+          "a": [
+            0,
+            0,
+            2,
+            3,
+            1
+          ],
+          "b": [
+            2,
+            0,
+            4,
+            1
+          ]
+        },
+        "ok": false,
+        "failure_count": 4,
+        "findings": [
+          {
+            "code": "G_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且系数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "G_CANONICAL",
+            "ok": true,
+            "message": "g/u/v 系数规范",
+            "evidence": {
+              "gcd": [
+                1,
+                1
+              ],
+              "u": [
+                1
+              ],
+              "v": [
+                1,
+                4
+              ]
+            }
+          },
+          {
+            "code": "G_MONIC",
+            "ok": true,
+            "message": "声明 gcd 首一（deg=1）",
+            "evidence": {
+              "gcd": [
+                1,
+                1
+              ],
+              "degree": 1
+            }
+          },
+          {
+            "code": "G_DIVIDES_A",
+            "ok": true,
+            "message": "g | a（自检除法余式为零，商=[0, 0, 2, 1]）",
+            "evidence": {}
+          },
+          {
+            "code": "G_DIVIDES_B",
+            "ok": true,
+            "message": "g | b（自检除法余式为零，商=[2, 3, 1]）",
+            "evidence": {}
+          },
+          {
+            "code": "G_BEZOUT",
+            "ok": false,
+            "message": "贝祖恒等式不成立：u·a+v·b 与声明 gcd 不一致",
+            "evidence": {
+              "index": 0,
+              "expected_coeff": 1,
+              "actual_coeff": 2,
+              "expected": [
+                1,
+                1
+              ],
+              "actual": [
+                2,
+                3,
+                1
+              ]
+            }
+          },
+          {
+            "code": "G_REPORTED_FLAGS",
+            "ok": false,
+            "message": "服务自报 combination/divides 与独立判定不符（标志可能来自旧结果）",
+            "evidence": {
+              "reported_combination": true,
+              "reported_divides": true,
+              "independent_bezout": false,
+              "independent_divides": true
+            }
+          },
+          {
+            "code": "G_TRACE_CHAIN",
+            "ok": true,
+            "message": "2 条欧几里得历史全部满足 left=q·right+r 且余式界成立",
+            "evidence": {}
+          },
+          {
+            "code": "G_TRACE_FINAL",
+            "ok": false,
+            "message": "轨迹终点与声明 gcd 不衔接",
+            "evidence": {
+              "terminal_left": [
+                2,
+                3,
+                1
+              ],
+              "terminal_right": [],
+              "claimed_gcd": [
+                1,
+                1
+              ],
+              "monic_terminal": [
+                2,
+                3,
+                1
+              ]
+            }
+          },
+          {
+            "code": "G_MAXIMAL_ORACLE",
+            "ok": false,
+            "message": "独立欧几里得第二意见与声明 gcd 不同：声明值不是最大公因式",
+            "evidence": {
+              "oracle_gcd": [
+                2,
+                3,
+                1
+              ],
+              "claimed_gcd": [
+                1,
+                1
+              ],
+              "index": 0,
+              "expected_coeff": 2,
+              "actual_coeff": 1,
+              "expected": [
+                2,
+                3,
+                1
+              ],
+              "actual": [
+                1,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mid": "M3-POW-mid-prefix-corrupt-final-correct",
+      "bug_class": "prefix_wrong_but_final_correct",
+      "bug_class_zh": "幂前缀错误而最后结果碰巧正确",
+      "title": "中间前缀系数被篡改，顶层终值与末前缀保持正确",
+      "description": "篡改 steps[2]；P_PREFIX_CHAIN 在 step=2 报告转移断裂，而终值链接、独立终值、位序列均仍通过——证明只有前缀链能抓此缺陷。",
+      "p": 5,
+      "operation": "power",
+      "expected_codes": [
+        "P_PREFIX_CHAIN"
+      ],
+      "require_code_ok": [
+        "P_FINAL_LINK",
+        "P_ORACLE_FINAL",
+        "P_BITS"
+      ],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "P_PREFIX_CHAIN"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "P_PREFIX_CHAIN",
+        "constraint_title": "二进制前缀同余链",
+        "locate_hint": "step k 的转移：期望规范余式 vs 声明 residue",
+        "message": "第 3 条前缀（steps 下标 2）转移断裂：R_2 不满足 R_k ≡ R_{k-1}²·base^0 (mod m)（首个断裂步即篡改/错误位置）",
+        "evidence": {
+          "step": 2,
+          "bit": 0,
+          "predecessor": [
+            3
+          ],
+          "base": [
+            0,
+            1
+          ],
+          "modulus": [
+            2,
+            0,
+            1
+          ],
+          "transition_product": [
+            4
+          ],
+          "claimed_residue": [
+            1
+          ],
+          "expected_reduction": [
+            4
+          ],
+          "congruence_quotient": []
+        }
+      },
+      "mutation_report": {
+        "operation": "power",
+        "p": 5,
+        "arguments": {
+          "base": [
+            0,
+            1
+          ],
+          "exponent": 17,
+          "modulus": [
+            2,
+            0,
+            1
+          ]
+        },
+        "ok": false,
+        "failure_count": 1,
+        "findings": [
+          {
+            "code": "P_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且参数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "P_MODULUS_DEGREE",
+            "ok": true,
+            "message": "模次数 2（正次数）",
+            "evidence": {
+              "modulus": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_CANONICAL",
+            "ok": true,
+            "message": "最终与全部前缀余式系数均规范",
+            "evidence": {
+              "bad": []
+            }
+          },
+          {
+            "code": "P_RESIDUE_BOUND",
+            "ok": true,
+            "message": "最终与全部前缀余式次数均严格小于模次数",
+            "evidence": {
+              "modulus_degree": 2,
+              "violations": []
+            }
+          },
+          {
+            "code": "P_BITS",
+            "ok": true,
+            "message": "步骤位序列与 exponent=17 的二进制展开一致（5 位）",
+            "evidence": {
+              "exponent": 17,
+              "bits": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_PREFIX_CHAIN",
+            "ok": false,
+            "message": "第 3 条前缀（steps 下标 2）转移断裂：R_2 不满足 R_k ≡ R_{k-1}²·base^0 (mod m)（首个断裂步即篡改/错误位置）",
+            "evidence": {
+              "step": 2,
+              "bit": 0,
+              "predecessor": [
+                3
+              ],
+              "base": [
+                0,
+                1
+              ],
+              "modulus": [
+                2,
+                0,
+                1
+              ],
+              "transition_product": [
+                4
+              ],
+              "claimed_residue": [
+                1
+              ],
+              "expected_reduction": [
+                4
+              ],
+              "congruence_quotient": []
+            }
+          },
+          {
+            "code": "P_FINAL_LINK",
+            "ok": true,
+            "message": "result.residue 与最后一条前缀余式完全链接",
+            "evidence": {}
+          },
+          {
+            "code": "P_ORACLE_FINAL",
+            "ok": true,
+            "message": "独立 LSB 模幂复算终值一致",
+            "evidence": {
+              "oracle_residue": [
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mid": "M3-POW-last-prefix-wrong-final-correct",
+      "bug_class": "prefix_wrong_but_final_correct",
+      "bug_class_zh": "幂前缀错误而最后结果碰巧正确",
+      "title": "最后前缀错误而 result.residue 正确（题述标准形态）",
+      "description": "steps[-1] 被替换而顶层 residue 未动；P_FINAL_LINK 直接定位 result.residue 与 steps[-1].residue 的不一致。",
+      "p": 5,
+      "operation": "power",
+      "expected_codes": [
+        "P_FINAL_LINK",
+        "P_PREFIX_CHAIN"
+      ],
+      "require_code_ok": [],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "P_PREFIX_CHAIN",
+        "P_FINAL_LINK"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "P_PREFIX_CHAIN",
+        "constraint_title": "二进制前缀同余链",
+        "locate_hint": "step k 的转移：期望规范余式 vs 声明 residue",
+        "message": "第 5 条前缀（steps 下标 4）转移断裂：R_4 不满足 R_k ≡ R_{k-1}²·base^1 (mod m)（首个断裂步即篡改/错误位置）",
+        "evidence": {
+          "step": 4,
+          "bit": 1,
+          "predecessor": [
+            1
+          ],
+          "base": [
+            0,
+            1
+          ],
+          "modulus": [
+            2,
+            0,
+            1
+          ],
+          "transition_product": [
+            0,
+            1
+          ],
+          "claimed_residue": [
+            1
+          ],
+          "expected_reduction": [
+            0,
+            1
+          ],
+          "congruence_quotient": []
+        }
+      },
+      "mutation_report": {
+        "operation": "power",
+        "p": 5,
+        "arguments": {
+          "base": [
+            0,
+            1
+          ],
+          "exponent": 17,
+          "modulus": [
+            2,
+            0,
+            1
+          ]
+        },
+        "ok": false,
+        "failure_count": 2,
+        "findings": [
+          {
+            "code": "P_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且参数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "P_MODULUS_DEGREE",
+            "ok": true,
+            "message": "模次数 2（正次数）",
+            "evidence": {
+              "modulus": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_CANONICAL",
+            "ok": true,
+            "message": "最终与全部前缀余式系数均规范",
+            "evidence": {
+              "bad": []
+            }
+          },
+          {
+            "code": "P_RESIDUE_BOUND",
+            "ok": true,
+            "message": "最终与全部前缀余式次数均严格小于模次数",
+            "evidence": {
+              "modulus_degree": 2,
+              "violations": []
+            }
+          },
+          {
+            "code": "P_BITS",
+            "ok": true,
+            "message": "步骤位序列与 exponent=17 的二进制展开一致（5 位）",
+            "evidence": {
+              "exponent": 17,
+              "bits": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_PREFIX_CHAIN",
+            "ok": false,
+            "message": "第 5 条前缀（steps 下标 4）转移断裂：R_4 不满足 R_k ≡ R_{k-1}²·base^1 (mod m)（首个断裂步即篡改/错误位置）",
+            "evidence": {
+              "step": 4,
+              "bit": 1,
+              "predecessor": [
+                1
+              ],
+              "base": [
+                0,
+                1
+              ],
+              "modulus": [
+                2,
+                0,
+                1
+              ],
+              "transition_product": [
+                0,
+                1
+              ],
+              "claimed_residue": [
+                1
+              ],
+              "expected_reduction": [
+                0,
+                1
+              ],
+              "congruence_quotient": []
+            }
+          },
+          {
+            "code": "P_FINAL_LINK",
+            "ok": false,
+            "message": "最终 residue 与最后一条前缀不一致：前缀证据错误而顶层终值可能独立正确",
+            "evidence": {
+              "final_residue": [
+                0,
+                1
+              ],
+              "last_prefix_residue": [
+                1
+              ],
+              "last_step": {
+                "bit": 1,
+                "residue": [
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "code": "P_ORACLE_FINAL",
+            "ok": true,
+            "message": "独立 LSB 模幂复算终值一致",
+            "evidence": {
+              "oracle_residue": [
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mid": "M3-POW-prefix-shortcut-to-final",
+      "bug_class": "prefix_wrong_but_final_correct",
+      "bug_class_zh": "幂前缀错误而最后结果碰巧正确",
+      "title": "早期前缀被写成正确终值（前缀短路缺陷）",
+      "description": "steps[1].residue=正确终值；局部同余链在 step=1 断裂并给出期望归约值。",
+      "p": 5,
+      "operation": "power",
+      "expected_codes": [
+        "P_PREFIX_CHAIN"
+      ],
+      "require_code_ok": [],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "P_PREFIX_CHAIN"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "P_PREFIX_CHAIN",
+        "constraint_title": "二进制前缀同余链",
+        "locate_hint": "step k 的转移：期望规范余式 vs 声明 residue",
+        "message": "第 2 条前缀（steps 下标 1）转移断裂：R_1 不满足 R_k ≡ R_{k-1}²·base^0 (mod m)（首个断裂步即篡改/错误位置）",
+        "evidence": {
+          "step": 1,
+          "bit": 0,
+          "predecessor": [
+            0,
+            1
+          ],
+          "base": [
+            0,
+            1
+          ],
+          "modulus": [
+            2,
+            0,
+            1
+          ],
+          "transition_product": [
+            0,
+            0,
+            1
+          ],
+          "claimed_residue": [
+            0,
+            1
+          ],
+          "expected_reduction": [
+            3
+          ],
+          "congruence_quotient": [
+            1
+          ]
+        }
+      },
+      "mutation_report": {
+        "operation": "power",
+        "p": 5,
+        "arguments": {
+          "base": [
+            0,
+            1
+          ],
+          "exponent": 17,
+          "modulus": [
+            2,
+            0,
+            1
+          ]
+        },
+        "ok": false,
+        "failure_count": 1,
+        "findings": [
+          {
+            "code": "P_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且参数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "P_MODULUS_DEGREE",
+            "ok": true,
+            "message": "模次数 2（正次数）",
+            "evidence": {
+              "modulus": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_CANONICAL",
+            "ok": true,
+            "message": "最终与全部前缀余式系数均规范",
+            "evidence": {
+              "bad": []
+            }
+          },
+          {
+            "code": "P_RESIDUE_BOUND",
+            "ok": true,
+            "message": "最终与全部前缀余式次数均严格小于模次数",
+            "evidence": {
+              "modulus_degree": 2,
+              "violations": []
+            }
+          },
+          {
+            "code": "P_BITS",
+            "ok": true,
+            "message": "步骤位序列与 exponent=17 的二进制展开一致（5 位）",
+            "evidence": {
+              "exponent": 17,
+              "bits": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_PREFIX_CHAIN",
+            "ok": false,
+            "message": "第 2 条前缀（steps 下标 1）转移断裂：R_1 不满足 R_k ≡ R_{k-1}²·base^0 (mod m)（首个断裂步即篡改/错误位置）",
+            "evidence": {
+              "step": 1,
+              "bit": 0,
+              "predecessor": [
+                0,
+                1
+              ],
+              "base": [
+                0,
+                1
+              ],
+              "modulus": [
+                2,
+                0,
+                1
+              ],
+              "transition_product": [
+                0,
+                0,
+                1
+              ],
+              "claimed_residue": [
+                0,
+                1
+              ],
+              "expected_reduction": [
+                3
+              ],
+              "congruence_quotient": [
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_FINAL_LINK",
+            "ok": true,
+            "message": "result.residue 与最后一条前缀余式完全链接",
+            "evidence": {}
+          },
+          {
+            "code": "P_ORACLE_FINAL",
+            "ok": true,
+            "message": "独立 LSB 模幂复算终值一致",
+            "evidence": {
+              "oracle_residue": [
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mid": "M3-POW-bit-flip",
+      "bug_class": "prefix_wrong_but_final_correct",
+      "bug_class_zh": "幂前缀错误而最后结果碰巧正确",
+      "title": "前缀位标记翻转（证据位序列与指数脱节）",
+      "description": "steps[2].bit 翻转；P_BITS 报告第一处位不一致下标，链核验同步失败。",
+      "p": 5,
+      "operation": "power",
+      "expected_codes": [
+        "P_BITS"
+      ],
+      "require_code_ok": [],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "P_BITS",
+        "P_PREFIX_CHAIN"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "P_BITS",
+        "constraint_title": "前缀位序列对齐指数",
+        "locate_hint": "result.steps[k].bit 与 exponent 对应位",
+        "message": "前缀位序列与指数二进制展开不一致",
+        "evidence": {
+          "exponent": 17,
+          "expected_bits": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "claimed_bits": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "first_mismatch_step": 2
+        }
+      },
+      "mutation_report": {
+        "operation": "power",
+        "p": 5,
+        "arguments": {
+          "base": [
+            0,
+            1
+          ],
+          "exponent": 17,
+          "modulus": [
+            2,
+            0,
+            1
+          ]
+        },
+        "ok": false,
+        "failure_count": 2,
+        "findings": [
+          {
+            "code": "P_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且参数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "P_MODULUS_DEGREE",
+            "ok": true,
+            "message": "模次数 2（正次数）",
+            "evidence": {
+              "modulus": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_CANONICAL",
+            "ok": true,
+            "message": "最终与全部前缀余式系数均规范",
+            "evidence": {
+              "bad": []
+            }
+          },
+          {
+            "code": "P_RESIDUE_BOUND",
+            "ok": true,
+            "message": "最终与全部前缀余式次数均严格小于模次数",
+            "evidence": {
+              "modulus_degree": 2,
+              "violations": []
+            }
+          },
+          {
+            "code": "P_BITS",
+            "ok": false,
+            "message": "前缀位序列与指数二进制展开不一致",
+            "evidence": {
+              "exponent": 17,
+              "expected_bits": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "claimed_bits": [
+                1,
+                0,
+                1,
+                0,
+                1
+              ],
+              "first_mismatch_step": 2
+            }
+          },
+          {
+            "code": "P_PREFIX_CHAIN",
+            "ok": false,
+            "message": "第 3 条前缀（steps 下标 2）转移断裂：R_2 不满足 R_k ≡ R_{k-1}²·base^1 (mod m)（首个断裂步即篡改/错误位置）",
+            "evidence": {
+              "step": 2,
+              "bit": 1,
+              "predecessor": [
+                3
+              ],
+              "base": [
+                0,
+                1
+              ],
+              "modulus": [
+                2,
+                0,
+                1
+              ],
+              "transition_product": [
+                0,
+                4
+              ],
+              "claimed_residue": [
+                4
+              ],
+              "expected_reduction": [
+                0,
+                4
+              ],
+              "congruence_quotient": []
+            }
+          },
+          {
+            "code": "P_FINAL_LINK",
+            "ok": true,
+            "message": "result.residue 与最后一条前缀余式完全链接",
+            "evidence": {}
+          },
+          {
+            "code": "P_ORACLE_FINAL",
+            "ok": true,
+            "message": "独立 LSB 模幂复算终值一致",
+            "evidence": {
+              "oracle_residue": [
+                0,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "mid": "M3-POW-final-corrupt-oracle-catches",
+      "bug_class": "final_wrong_negative_control",
+      "bug_class_zh": "终值错误（额外对照）",
+      "title": "对照：终值被篡改时独立 LSB 模幂必须捕获",
+      "description": "确保终值判据本身灵敏（不属于三类目标缺陷，但防止判据空转）。",
+      "p": 5,
+      "operation": "power",
+      "expected_codes": [
+        "P_ORACLE_FINAL",
+        "P_FINAL_LINK"
+      ],
+      "require_code_ok": [],
+      "detected": true,
+      "source_result_passes": true,
+      "required_constraints_still_pass": true,
+      "actual_failure_codes": [
+        "P_FINAL_LINK",
+        "P_ORACLE_FINAL"
+      ],
+      "legacy_recompute_rejects_tampered_receipt": true,
+      "legacy_recompute_message": "凭证内容与确定性复算结果不符",
+      "localization": {
+        "constraint": "P_FINAL_LINK",
+        "constraint_title": "最终结果与末前缀链接",
+        "locate_hint": "result.residue 与 result.steps[-1].residue",
+        "message": "最终 residue 与最后一条前缀不一致：前缀证据错误而顶层终值可能独立正确",
+        "evidence": {
+          "final_residue": [
+            1,
+            1
+          ],
+          "last_prefix_residue": [
+            0,
+            1
+          ],
+          "last_step": {
+            "bit": 1,
+            "residue": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "mutation_report": {
+        "operation": "power",
+        "p": 5,
+        "arguments": {
+          "base": [
+            0,
+            1
+          ],
+          "exponent": 17,
+          "modulus": [
+            2,
+            0,
+            1
+          ]
+        },
+        "ok": false,
+        "failure_count": 2,
+        "findings": [
+          {
+            "code": "P_SHAPE",
+            "ok": true,
+            "message": "产物字段齐全且参数可规范化",
+            "evidence": {}
+          },
+          {
+            "code": "P_MODULUS_DEGREE",
+            "ok": true,
+            "message": "模次数 2（正次数）",
+            "evidence": {
+              "modulus": [
+                2,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_CANONICAL",
+            "ok": true,
+            "message": "最终与全部前缀余式系数均规范",
+            "evidence": {
+              "bad": []
+            }
+          },
+          {
+            "code": "P_RESIDUE_BOUND",
+            "ok": true,
+            "message": "最终与全部前缀余式次数均严格小于模次数",
+            "evidence": {
+              "modulus_degree": 2,
+              "violations": []
+            }
+          },
+          {
+            "code": "P_BITS",
+            "ok": true,
+            "message": "步骤位序列与 exponent=17 的二进制展开一致（5 位）",
+            "evidence": {
+              "exponent": 17,
+              "bits": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          },
+          {
+            "code": "P_PREFIX_CHAIN",
+            "ok": true,
+            "message": "5 个前缀全部满足局部同余链（R_-1=1，逐步平方/乘底并归约）",
+            "evidence": {
+              "step_count": 5
+            }
+          },
+          {
+            "code": "P_FINAL_LINK",
+            "ok": false,
+            "message": "最终 residue 与最后一条前缀不一致：前缀证据错误而顶层终值可能独立正确",
+            "evidence": {
+              "final_residue": [
+                1,
+                1
+              ],
+              "last_prefix_residue": [
+                0,
+                1
+              ],
+              "last_step": {
+                "bit": 1,
+                "residue": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "code": "P_ORACLE_FINAL",
+            "ok": false,
+            "message": "独立模幂终值与声明 residue 不一致",
+            "evidence": {
+              "oracle_residue": [
+                0,
+                1
+              ],
+              "claimed_residue": [
+                1,
+                1
+              ],
+              "index": 0,
+              "expected_coeff": 0,
+              "actual_coeff": 1,
+              "expected": [
+                0,
+                1
+              ],
+              "actual": [
+                1,
+                1
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "missed": [],
+  "total": 10,
+  "detected": 10
+}

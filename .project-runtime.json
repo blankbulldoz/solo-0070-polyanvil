@@ -7,7 +7,7 @@
     ".js",
     ".css"
   ],
-  "build_command": "python3 -m compileall -q polyanvil examples",
+  "build_command": "python3 -m compileall -q polyanvil examples verification",
   "run_command": "python3 -m polyanvil",
   "testing": "deferred",
   "workflow_checks": [
@@ -54,6 +54,10 @@
     {
       "workflow_id": "compare",
       "command": "python3 -m examples.walk compare"
+    },
+    {
+      "workflow_id": "independent-verification",
+      "command": "python3 -m verification.runner all"
     }
   ]
 }

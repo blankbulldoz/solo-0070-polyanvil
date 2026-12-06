@@ -21,10 +21,22 @@ API：`GET /anvil/v1/samples` 提供样例。`POST /anvil/v1/run` 接收 `p`、`
 ## 验证
 
 ```sh
-python3 -m compileall -q polyanvil examples
+python3 -m compileall -q polyanvil examples verification
 python3 -m examples.walk all
 ```
 
-验证入口使用真实 HTTP 服务、临时监听端口及合成输入，覆盖正常和拒绝路径。自动化测试套件留待后续独立工作，目前不包含测试目录。
+验证入口使用真实 HTTP 服务、临时监听端口及合成输入，覆盖正常和拒绝路径。十一条生产工作流（`examples/walk.py`）保持为服务级冒烟与拒绝路径检查；`verification/` 是本次新增、面向三类代数运算的独立正确性验证套件（全量约 77 秒，标准库 only）。
+
+针对带余除法、扩展公因式、余式幂另有一套**独立正确性验证套件**（只依赖标准库，不改动服务代码）：
+
+```sh
+python3 -m verification.runner all          # 全量：GF(2)/GF(3) 全小次数空间 229150 格 + GF(5) 近 128 次边界 + 10 个缺陷变异 + HTTP
+./run_verification.sh all                    # 等价的 shell 入口（可从任意目录调用）
+python3 -m verification.runner all --quick   # 约 3 秒冒烟档
+python3 -m verification.runner matrix       # 打印覆盖矩阵计数与验证预算
+python3 -m verification.runner locate --case case.json   # 把失败输入定位到具体代数约束
+```
+
+它不重跑被测算法比对凭证，而是直接核验声明的代数关系（`a=bq+r` 与 `deg r<deg b`、`g|a/g|b` 与 `ua+vb=g` 及穷举最大性、二进制前缀同余链与终值链接），并以变异负控证明能分别查出「恒等式成立但余式次数错误」「公因式可整除但非最大」「幂前缀错误而终值碰巧正确」三类问题；零输入、非首一除式、可约模均在组合矩阵中。覆盖边界、预算计数与失败证据见 `verification/README.md` 与每次运行生成的 `verification/reports/VERIFICATION_REPORT.md`。
 
 浏览器中的 JSON 整数请使用 JavaScript 安全整数范围；服务接口可接收更大的整数并在指定域内归约。

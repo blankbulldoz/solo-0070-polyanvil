@@ -1,0 +1,81 @@
+{
+  "_evidence": {
+    "bug_class": "common_divisor_but_not_maximal",
+    "title": "声明 gcd 换成真 gcd 的真因子 x+1",
+    "description": "g'=x+1 是 a,b 的真公因式但 deg1 < 真 gcd deg2；最大性枚举与贝祖核验同时定位问题。",
+    "expected_constraints": [
+      "G_MAXIMAL_ENUM",
+      "G_BEZOUT"
+    ],
+    "source_receipt_id": "e70389a1d6072b31a379f090b77a3542f30673d7addaa17ebbce96cf8e5c7c8d",
+    "note": "由 verification/mutations.py 的同一变异构造器从真实服务正确产物生成；运行 python3 -m verification.runner locate --case 本文件 可定位约束。"
+  },
+  "p": 3,
+  "operation": "gcd",
+  "arguments": {
+    "a": [
+      0,
+      2,
+      0,
+      1
+    ],
+    "b": [
+      2,
+      2,
+      1,
+      1
+    ]
+  },
+  "result": {
+    "combination": true,
+    "divides": true,
+    "gcd": [
+      1,
+      1
+    ],
+    "steps": [
+      {
+        "quotient": [
+          1
+        ],
+        "remainder": [
+          1,
+          0,
+          2
+        ],
+        "steps": [
+          {
+            "factor": 1,
+            "power_offset": 0,
+            "remaining_degree": 2
+          }
+        ]
+      },
+      {
+        "quotient": [
+          2,
+          2
+        ],
+        "remainder": [],
+        "steps": [
+          {
+            "factor": 2,
+            "power_offset": 1,
+            "remaining_degree": 2
+          },
+          {
+            "factor": 2,
+            "power_offset": 0,
+            "remaining_degree": -1
+          }
+        ]
+      }
+    ],
+    "u": [
+      2
+    ],
+    "v": [
+      1
+    ]
+  }
+}
