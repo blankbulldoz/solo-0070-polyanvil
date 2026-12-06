@@ -5,6 +5,7 @@ from threading import Thread
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 from polyanvil.web.server import create_server
+from examples import batches
 
 
 def call(port, route, data=None, expected=200):
@@ -21,12 +22,84 @@ def call(port, route, data=None, expected=200):
     return payload
 
 
+def batch_walkthrough(call, port):
+    """Re-run the generated families and check the delivery contract."""
+    for family, tier, scenario in batches.scenarios():
+        receipt = call(port, 'run', scenario)
+        result = receipt['result']
+        assert call(port, 'verify', receipt) == receipt
+        assert result['coordinates']['requested'] == batches.COUNT
+        assert result['coordinates']['distinct'] == (batches.COUNT if family == 'distinct' else 4)
+        groups = result['groups']
+        delivered = [g for g in groups if g['status'] == 'delivered']
+        assert len(delivered) == result['counts']['delivered'] == len(result['delivery_order'])
+        assert result['delivery_order'] == [g['index'] for g in delivered]
+        used = sum(g['work']['mul_add'] for g in delivered)
+        assert used == result['work']['mul_add_used'] <= result['budget']['mul_add']
+        assert result['work']['retained_peak'] <= result['budget']['retained']
+        assert all(g['status'] in ('invalid', 'insufficient_budget', 'incomplete')
+                   for g in groups if g['status'] != 'delivered')
+        if family == 'distinct':
+            required = [g for g in delivered if g['label'].startswith('required')]
+            if tier == 'roomy':
+                assert len(required) == 5
+                assert result['counts']['incomplete'] == 0
+            else:
+                assert len(required) == 3
+                assert all(g['status'] == 'incomplete' for g in groups
+                           if g['label'].startswith('required')
+                           and g['index'] not in result['delivery_order'])
+            for group in delivered:
+                assert len(group['rows']) == batches.COUNT
+                if group['label'].startswith('required'):
+                    assert len(group['polynomials']) == 12
+                    assert all(40 <= len(poly) - 1 <= 80 for poly in group['polynomials'])
+                    assert group['priority'] == 3
+                else:
+                    assert group['priority'] == 0
+                assert [row['x'] for row in group['rows']] == \
+                    [row['x'] for row in singles(call, port, scenario, group)]
+                assert [row['values'][0] for row in group['rows']] == \
+                    [row['y'] for row in singles(call, port, scenario, group)]
+        else:
+            for group in delivered:
+                assert len(group['rows']) == batches.COUNT
+                supports = [tuple(nonzero_powers(poly)) for poly in group['polynomials']]
+                assert len({len(support) for support in supports}) > 1 or len(set(supports)) > 1
+                assert [row['values'][0] for row in group['rows']] == \
+                    [row['y'] for row in singles(call, port, scenario, group)]
+    tight = call(port, 'run', batches.scenario_distinct(batches.BUDGETS['distinct']['tight']))['result']
+    roomy = call(port, 'run', batches.scenario_distinct(batches.BUDGETS['distinct']['roomy']))['result']
+    assert tight['counts']['delivered'] < roomy['counts']['delivered']
+    assert all(g['status'] == 'incomplete'
+               for g in tight['groups'] if g['index'] in
+               {x['index'] for x in roomy['groups'] if x['status'] == 'delivered'}
+               and g['status'] != 'delivered')
+    reduced = call(port, 'run', batches.scenario_reduced(batches.BUDGETS['reduced']['tight']))['result']
+    assert reduced['coordinates']['distinct'] == 4
+    assert reduced['counts']['delivered'] == 2
+
+
+def nonzero_powers(poly):
+    return [power for power, value in enumerate(poly) if value]
+
+
+def singles(call, port, scenario, group):
+    """Evaluate one member of the group through the single-poly entry."""
+    return call(port, 'run', {'p': scenario['p'], 'operation': 'evaluate',
+                              'arguments': {'poly': group['polynomials'][0],
+                                            'xs': scenario['arguments']['xs']}
+                              })['result']['rows']
+
+
 def walkthrough(port, name):
     samples = call(port, 'samples')
+
     def run(operation, p=None, args=None, expected=200):
         sample = samples[operation]
         return call(port, 'run', {'p': sample['p'] if p is None else p,
-                         'operation': operation, 'arguments': sample['arguments'] if args is None else args}, expected)
+                         'operation': operation,
+                         'arguments': sample['arguments'] if args is None else args}, expected)
 
     if name == 'normalize':
         r = run('normalize')
@@ -49,6 +122,28 @@ def walkthrough(port, name):
     elif name == 'evaluate':
         assert [r['y'] for r in run('evaluate')['result']['rows']] == [2,6,4,6,4]
         run('evaluate',args={'poly':[1],'xs':[]}, expected=422)
+    elif name == 'batch':
+        batch_walkthrough(call, port)
+        statuses = [{'label': 'ok', 'priority': 1, 'polynomials': [[1, 2]]},
+                    {'label': 'bad', 'priority': 9, 'polynomials': 'not-a-list'}]
+        mixed = call(port, 'run', {'p': 257, 'operation': 'evaluate',
+                                   'arguments': {'xs': [3], 'groups': statuses,
+                                                 'budget': {'mul_add': 2, 'retained': 8}}})
+        delivered = [g for g in mixed['result']['groups'] if g['status'] == 'delivered']
+        assert mixed['result']['counts'] == {'requested': 2, 'delivered': len(delivered),
+                                             'invalid': 1, 'insufficient_budget': 0,
+                                             'incomplete': 0}
+        assert mixed['result']['groups'][0]['status'] == 'delivered'
+        assert mixed['result']['groups'][1]['status'] == 'invalid'
+        assert mixed['result']['groups'][0]['work']['mul_add'] == 2
+        assert mixed['result']['groups'][1].get('rows') is None
+        run_batch = {'g': [[2, 1, 3]]}
+        too_tight = call(port, 'run', {'p': 257, 'operation': 'evaluate',
+                                       'arguments': {'xs': list(range(128)),
+                                                     'groups': [{'label': 'huge', 'priority': 4,
+                                                                 'polynomials': run_batch['g'] * 12}],
+                                                     'budget': {'mul_add': 1, 'retained': 5000}}})
+        assert too_tight['result']['groups'][0]['status'] == 'insufficient_budget'
     elif name == 'interpolate':
         result = run('interpolate')['result']
         assert result['poly'] == [2,1,3] and result['matches']
@@ -84,7 +179,8 @@ def walkthrough(port, name):
 
 
 if __name__ == '__main__':
-    names = ['normalize','arithmetic','divide','gcd','evaluate','interpolate','multiplicity','power','crt','verify','compare']
+    names = ['normalize','arithmetic','divide','gcd','evaluate','batch','interpolate',
+             'multiplicity','power','crt','verify','compare']
     chosen = sys.argv[1] if len(sys.argv) > 1 else 'all'
     with create_server(0) as server:
         thread = Thread(target=server.serve_forever,daemon=True)
