@@ -48,6 +48,18 @@
       "command": "python3 -m examples.walk crt"
     },
     {
+      "workflow_id": "union",
+      "command": "python3 -m examples.walk union"
+    },
+    {
+      "workflow_id": "union-check",
+      "command": "python3 -m examples.union_check"
+    },
+    {
+      "workflow_id": "union-bench",
+      "command": "python3 -m examples.union_bench"
+    },
+    {
       "workflow_id": "verify",
       "command": "python3 -m examples.walk verify"
     },

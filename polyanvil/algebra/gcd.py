@@ -3,13 +3,13 @@ from .divide import divide
 from .multiply import multiply
 
 
-def extended(field, a, b):
+def extended(field, a, b, meter=None):
     left, right = a, b
     s0, s1 = (1,), ()
     t0, t1 = (), (1,)
     history = []
     while right:
-        q, r, steps = divide(field, left, right)
+        q, r, steps = divide(field, left, right, meter)
         history.append({'quotient': q, 'remainder': r, 'steps': steps})
         left, right = right, r
         s0, s1 = s1, combine(field, s0, multiply(field, q, s1), -1)
