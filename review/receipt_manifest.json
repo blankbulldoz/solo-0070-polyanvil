@@ -1,0 +1,206 @@
+{
+  "cases": {
+    "A_mult_gf5": {
+      "path": "review/receipts/A_mult_gf5.json",
+      "bytes": 7871,
+      "input_id": "438339c8c7d41d22…",
+      "receipt_id": "cdd460eb39d46514…",
+      "result_keys": [
+        "difference",
+        "product",
+        "sum"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "A_div_gf5": {
+      "path": "review/receipts/A_div_gf5.json",
+      "bytes": 3593,
+      "input_id": "1d4d43b9829b9713…",
+      "receipt_id": "92ca0794b34b012f…",
+      "result_keys": [
+        "identity",
+        "quotient",
+        "remainder",
+        "remainder_bound",
+        "steps"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "A_power_gf5": {
+      "path": "review/receipts/A_power_gf5.json",
+      "bytes": 36372,
+      "input_id": "73b23eff56da080f…",
+      "receipt_id": "c3678c698a5981bb…",
+      "result_keys": [
+        "residue",
+        "steps"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "A_mult_gf101": {
+      "path": "review/receipts/A_mult_gf101.json",
+      "bytes": 7887,
+      "input_id": "de81958f2a265630…",
+      "receipt_id": "571bc828aaac6200…",
+      "result_keys": [
+        "difference",
+        "product",
+        "sum"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "A_div_gf101": {
+      "path": "review/receipts/A_div_gf101.json",
+      "bytes": 3750,
+      "input_id": "e0c467480bc76967…",
+      "receipt_id": "75af27f420e7d6c3…",
+      "result_keys": [
+        "identity",
+        "quotient",
+        "remainder",
+        "remainder_bound",
+        "steps"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "A_power_gf101": {
+      "path": "review/receipts/A_power_gf101.json",
+      "bytes": 54363,
+      "input_id": "67414d6d68605218…",
+      "receipt_id": "5beba34606867641…",
+      "result_keys": [
+        "residue",
+        "steps"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "B_gcd_gf5": {
+      "path": "review/receipts/B_gcd_gf5.json",
+      "bytes": 87999,
+      "input_id": "742b4e13d4d71e72…",
+      "receipt_id": "010421cfe24a8d33…",
+      "result_keys": [
+        "combination",
+        "divides",
+        "gcd",
+        "steps",
+        "u",
+        "v"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "B_div_gf5": {
+      "path": "review/receipts/B_div_gf5.json",
+      "bytes": 6607,
+      "input_id": "48419fa13241047e…",
+      "receipt_id": "f163fd77ff15fde2…",
+      "result_keys": [
+        "identity",
+        "quotient",
+        "remainder",
+        "remainder_bound",
+        "steps"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "B_power_gf5": {
+      "path": "review/receipts/B_power_gf5.json",
+      "bytes": 34493,
+      "input_id": "5df1b3c065d97545…",
+      "receipt_id": "aafad40d92cb4c7e…",
+      "result_keys": [
+        "residue",
+        "steps"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "B_gcd_gf101": {
+      "path": "review/receipts/B_gcd_gf101.json",
+      "bytes": 92199,
+      "input_id": "14bb08ee52245a9c…",
+      "receipt_id": "ef996f04be46053a…",
+      "result_keys": [
+        "combination",
+        "divides",
+        "gcd",
+        "steps",
+        "u",
+        "v"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "B_div_gf101": {
+      "path": "review/receipts/B_div_gf101.json",
+      "bytes": 7557,
+      "input_id": "077a8578de28aa14…",
+      "receipt_id": "23af7037330d249b…",
+      "result_keys": [
+        "identity",
+        "quotient",
+        "remainder",
+        "remainder_bound",
+        "steps"
+      ],
+      "public_arrays_unchanged_shape": true
+    },
+    "B_power_gf101": {
+      "path": "review/receipts/B_power_gf101.json",
+      "bytes": 49268,
+      "input_id": "a3cf864ba8b1f5ba…",
+      "receipt_id": "c69cb002bff15b41…",
+      "result_keys": [
+        "residue",
+        "steps"
+      ],
+      "public_arrays_unchanged_shape": true
+    }
+  },
+  "legacy_samples": {
+    "normalize": {
+      "p": 7,
+      "receipt_id": "9b09d0854a4b5fba…",
+      "verified": true
+    },
+    "arithmetic": {
+      "p": 5,
+      "receipt_id": "96399d274a0c64c5…",
+      "verified": true
+    },
+    "divide": {
+      "p": 5,
+      "receipt_id": "5f6f17549d5952d4…",
+      "verified": true
+    },
+    "gcd": {
+      "p": 5,
+      "receipt_id": "907655b88ece0d08…",
+      "verified": true
+    },
+    "evaluate": {
+      "p": 7,
+      "receipt_id": "46f1197791b43aa1…",
+      "verified": true
+    },
+    "interpolate": {
+      "p": 7,
+      "receipt_id": "2d0b63ef79b20c24…",
+      "verified": true
+    },
+    "multiplicity": {
+      "p": 3,
+      "receipt_id": "41f004f08638d705…",
+      "verified": true
+    },
+    "power": {
+      "p": 5,
+      "receipt_id": "5115052c4f38cc1d…",
+      "verified": true
+    },
+    "crt": {
+      "p": 5,
+      "receipt_id": "956ec9d4d42a7d7e…",
+      "verified": true
+    }
+  },
+  "tamper_rejected": "凭证内容与确定性复算结果不符"
+}

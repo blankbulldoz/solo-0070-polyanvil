@@ -1,0 +1,275 @@
+{
+  "mul_crossover": [
+    {
+      "p": 5,
+      "nnz_a": 2,
+      "nnz_b": 2,
+      "deg": 128,
+      "us_dense": 10.6,
+      "us_sparse_inner": 1.0,
+      "us_sparse_plus_roundtrip": 4.5,
+      "us_entry_conversion": 2.2,
+      "speedup_inner": 10.07,
+      "speedup_with_roundtrip": 2.37
+    },
+    {
+      "p": 5,
+      "nnz_a": 4,
+      "nnz_b": 4,
+      "deg": 128,
+      "us_dense": 24.0,
+      "us_sparse_inner": 3.3,
+      "us_sparse_plus_roundtrip": 8.6,
+      "us_entry_conversion": 3.2,
+      "speedup_inner": 7.36,
+      "speedup_with_roundtrip": 2.78
+    },
+    {
+      "p": 5,
+      "nnz_a": 8,
+      "nnz_b": 8,
+      "deg": 128,
+      "us_dense": 59.3,
+      "us_sparse_inner": 12.1,
+      "us_sparse_plus_roundtrip": 19.4,
+      "us_entry_conversion": 3.9,
+      "speedup_inner": 4.91,
+      "speedup_with_roundtrip": 3.05
+    },
+    {
+      "p": 5,
+      "nnz_a": 16,
+      "nnz_b": 16,
+      "deg": 128,
+      "us_dense": 140.8,
+      "us_sparse_inner": 45.2,
+      "us_sparse_plus_roundtrip": 59.6,
+      "us_entry_conversion": 4.8,
+      "speedup_inner": 3.11,
+      "speedup_with_roundtrip": 2.36
+    },
+    {
+      "p": 5,
+      "nnz_a": 32,
+      "nnz_b": 32,
+      "deg": 128,
+      "us_dense": 273.8,
+      "us_sparse_inner": 170.0,
+      "us_sparse_plus_roundtrip": 182.7,
+      "us_entry_conversion": 5.8,
+      "speedup_inner": 1.61,
+      "speedup_with_roundtrip": 1.5
+    },
+    {
+      "p": 5,
+      "nnz_a": 64,
+      "nnz_b": 64,
+      "deg": 128,
+      "us_dense": 545.5,
+      "us_sparse_inner": 681.4,
+      "us_sparse_plus_roundtrip": 682.5,
+      "us_entry_conversion": 6.8,
+      "speedup_inner": 0.8,
+      "speedup_with_roundtrip": 0.8
+    },
+    {
+      "p": 5,
+      "nnz_a": 129,
+      "nnz_b": 129,
+      "deg": 128,
+      "us_dense": 1006.3,
+      "us_sparse_inner": 2573.3,
+      "us_sparse_plus_roundtrip": 2571.0,
+      "us_entry_conversion": 8.5,
+      "speedup_inner": 0.39,
+      "speedup_with_roundtrip": 0.39
+    },
+    {
+      "p": 101,
+      "nnz_a": 2,
+      "nnz_b": 2,
+      "deg": 128,
+      "us_dense": 10.7,
+      "us_sparse_inner": 0.9,
+      "us_sparse_plus_roundtrip": 4.2,
+      "us_entry_conversion": 2.0,
+      "speedup_inner": 11.36,
+      "speedup_with_roundtrip": 2.55
+    },
+    {
+      "p": 101,
+      "nnz_a": 4,
+      "nnz_b": 4,
+      "deg": 128,
+      "us_dense": 22.0,
+      "us_sparse_inner": 3.0,
+      "us_sparse_plus_roundtrip": 8.0,
+      "us_entry_conversion": 2.9,
+      "speedup_inner": 7.24,
+      "speedup_with_roundtrip": 2.77
+    },
+    {
+      "p": 101,
+      "nnz_a": 8,
+      "nnz_b": 8,
+      "deg": 128,
+      "us_dense": 55.7,
+      "us_sparse_inner": 12.1,
+      "us_sparse_plus_roundtrip": 19.2,
+      "us_entry_conversion": 3.8,
+      "speedup_inner": 4.61,
+      "speedup_with_roundtrip": 2.9
+    },
+    {
+      "p": 101,
+      "nnz_a": 16,
+      "nnz_b": 16,
+      "deg": 128,
+      "us_dense": 132.7,
+      "us_sparse_inner": 43.9,
+      "us_sparse_plus_roundtrip": 54.2,
+      "us_entry_conversion": 4.8,
+      "speedup_inner": 3.02,
+      "speedup_with_roundtrip": 2.45
+    },
+    {
+      "p": 101,
+      "nnz_a": 32,
+      "nnz_b": 32,
+      "deg": 128,
+      "us_dense": 250.7,
+      "us_sparse_inner": 160.4,
+      "us_sparse_plus_roundtrip": 173.6,
+      "us_entry_conversion": 5.8,
+      "speedup_inner": 1.56,
+      "speedup_with_roundtrip": 1.44
+    },
+    {
+      "p": 101,
+      "nnz_a": 64,
+      "nnz_b": 64,
+      "deg": 128,
+      "us_dense": 510.3,
+      "us_sparse_inner": 599.5,
+      "us_sparse_plus_roundtrip": 614.1,
+      "us_entry_conversion": 6.7,
+      "speedup_inner": 0.85,
+      "speedup_with_roundtrip": 0.83
+    },
+    {
+      "p": 101,
+      "nnz_a": 129,
+      "nnz_b": 129,
+      "deg": 128,
+      "us_dense": 953.4,
+      "us_sparse_inner": 2395.4,
+      "us_sparse_plus_roundtrip": 2412.8,
+      "us_entry_conversion": 8.3,
+      "speedup_inner": 0.4,
+      "speedup_with_roundtrip": 0.4
+    }
+  ],
+  "conversion_sweep_gf101": [
+    {
+      "density": 0.02,
+      "nnz": 3,
+      "us_to_sparse": 1.4,
+      "us_to_dense": 0.9,
+      "us_dense_square": 17.8,
+      "us_sparse_square": 1.9,
+      "sparse_faster_inner": true
+    },
+    {
+      "density": 0.05,
+      "nnz": 6,
+      "us_to_sparse": 1.8,
+      "us_to_dense": 1.1,
+      "us_dense_square": 40.4,
+      "us_sparse_square": 6.8,
+      "sparse_faster_inner": true
+    },
+    {
+      "density": 0.1,
+      "nnz": 13,
+      "us_to_sparse": 2.3,
+      "us_to_dense": 1.3,
+      "us_dense_square": 94.7,
+      "us_sparse_square": 27.3,
+      "sparse_faster_inner": true
+    },
+    {
+      "density": 0.25,
+      "nnz": 32,
+      "us_to_sparse": 2.7,
+      "us_to_dense": 1.8,
+      "us_dense_square": 239.1,
+      "us_sparse_square": 156.0,
+      "sparse_faster_inner": true
+    },
+    {
+      "density": 0.5,
+      "nnz": 64,
+      "us_to_sparse": 3.1,
+      "us_to_dense": 2.4,
+      "us_dense_square": 496.6,
+      "us_sparse_square": 595.4,
+      "sparse_faster_inner": false
+    },
+    {
+      "density": 0.75,
+      "nnz": 97,
+      "us_to_sparse": 3.7,
+      "us_to_dense": 2.8,
+      "us_dense_square": 810.8,
+      "us_sparse_square": 1342.8,
+      "sparse_faster_inner": false
+    },
+    {
+      "density": 1.0,
+      "nnz": 129,
+      "us_to_sparse": 4.1,
+      "us_to_dense": 3.6,
+      "us_dense_square": 931.9,
+      "us_sparse_square": 2400.6,
+      "sparse_faster_inner": false
+    }
+  ],
+  "power_chains": [
+    {
+      "case": "A_power_gf5",
+      "bits": 40,
+      "ring_multiplies": 80,
+      "ms_per_power": 17.16,
+      "result_len": 62,
+      "result_nnz": 49,
+      "result_density": 0.7903
+    },
+    {
+      "case": "A_power_gf101",
+      "bits": 37,
+      "ring_multiplies": 74,
+      "ms_per_power": 56.14,
+      "result_len": 95,
+      "result_nnz": 93,
+      "result_density": 0.9789
+    },
+    {
+      "case": "B_power_gf5",
+      "bits": 36,
+      "ring_multiplies": 72,
+      "ms_per_power": 32.55,
+      "result_len": 63,
+      "result_nnz": 53,
+      "result_density": 0.8413
+    },
+    {
+      "case": "B_power_gf101",
+      "bits": 33,
+      "ring_multiplies": 66,
+      "ms_per_power": 68.6,
+      "result_len": 95,
+      "result_nnz": 94,
+      "result_density": 0.9895
+    }
+  ]
+}

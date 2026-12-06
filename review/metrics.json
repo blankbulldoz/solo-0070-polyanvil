@@ -1,0 +1,3438 @@
+{
+  "A_mult_gf5": {
+    "name": "A_mult_gf5",
+    "p": 5,
+    "operation": "arithmetic",
+    "input": {
+      "a": {
+        "len": 129,
+        "nnz": 2,
+        "deg": 128
+      },
+      "b": {
+        "len": 129,
+        "nnz": 2,
+        "deg": 128
+      }
+    },
+    "dense": {
+      "multiply": {
+        "outer_zero_checks": 129,
+        "inner_iters": 258,
+        "field_mults": 258,
+        "output_cells": 257,
+        "peak_cells": 257
+      },
+      "product_len": 257,
+      "product_nnz": 4,
+      "product_density": 0.0156
+    },
+    "sparse": {
+      "multiply": {
+        "pair_products": 4,
+        "dict_touches": 4,
+        "output_terms": 4,
+        "peak_terms": 4
+      },
+      "entry_scan_cells": 258,
+      "exit_buffer_cells": 257,
+      "roundtrip_overhead_cells": 515,
+      "product_terms": 4
+    },
+    "checks": {}
+  },
+  "A_div_gf5": {
+    "name": "A_div_gf5",
+    "p": 5,
+    "operation": "divide",
+    "input": {
+      "a": {
+        "len": 129,
+        "nnz": 3,
+        "deg": 128
+      },
+      "b": {
+        "len": 64,
+        "nnz": 3,
+        "deg": 63
+      }
+    },
+    "dense": {
+      "divide": {
+        "elimination_steps": 4,
+        "inner_iters": 256,
+        "field_mults": 260,
+        "trim_scans": 327,
+        "peak_cells": 129,
+        "inv_mults": 1
+      },
+      "quotient_len": 66,
+      "remainder_len": 5,
+      "remainder_nnz": 5
+    },
+    "sparse": {
+      "divide": {
+        "elimination_steps": 4,
+        "pair_updates": 12,
+        "dict_touches": 12,
+        "inv_mults": 5,
+        "peak_terms": 5
+      },
+      "entry_scan_cells": 193,
+      "exit_buffer_cells": 71,
+      "roundtrip_overhead_cells": 264,
+      "remainder_terms": 5
+    },
+    "checks": {}
+  },
+  "A_power_gf5": {
+    "name": "A_power_gf5",
+    "p": 5,
+    "operation": "power",
+    "input": {
+      "base": {
+        "len": 129,
+        "nnz": 3,
+        "deg": 128,
+        "density": 0.0233
+      },
+      "modulus": {
+        "len": 64,
+        "nnz": 3,
+        "deg": 63
+      },
+      "exponent": 1099511627775,
+      "exponent_bits": 40
+    },
+    "dense": {
+      "power": {
+        "ring_calls": 80,
+        "mul_field_mults": 117617,
+        "div_field_mults": 115700,
+        "mul_output_cells_peak": 125,
+        "peak_cells": 125,
+        "per_bit": [
+          {
+            "bit": 1,
+            "len": 5,
+            "nnz": 5,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 13,
+            "nnz": 11,
+            "density": 0.8462
+          },
+          {
+            "bit": 1,
+            "len": 29,
+            "nnz": 28,
+            "density": 0.9655
+          },
+          {
+            "bit": 1,
+            "len": 61,
+            "nnz": 11,
+            "density": 0.1803
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 49,
+            "density": 0.7903
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 49,
+            "density": 0.7903
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 13,
+            "density": 0.2063
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 33,
+            "density": 0.5238
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 48,
+            "density": 0.7619
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 56,
+            "density": 0.8889
+          },
+          {
+            "bit": 1,
+            "len": 60,
+            "nnz": 46,
+            "density": 0.7667
+          },
+          {
+            "bit": 1,
+            "len": 61,
+            "nnz": 48,
+            "density": 0.7869
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 49,
+            "density": 0.7778
+          },
+          {
+            "bit": 1,
+            "len": 61,
+            "nnz": 50,
+            "density": 0.8197
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 46,
+            "density": 0.7302
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 50,
+            "density": 0.7937
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 52,
+            "density": 0.8387
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 54,
+            "density": 0.8571
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 51,
+            "density": 0.8095
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 54,
+            "density": 0.8571
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 49,
+            "density": 0.7778
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 47,
+            "density": 0.746
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 51,
+            "density": 0.8095
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 56,
+            "density": 0.8889
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 51,
+            "density": 0.8095
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 52,
+            "density": 0.8387
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 50,
+            "density": 0.7937
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 50,
+            "density": 0.7937
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 47,
+            "density": 0.7581
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 58,
+            "density": 0.9355
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 48,
+            "density": 0.7619
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 48,
+            "density": 0.7742
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 49,
+            "density": 0.7778
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 55,
+            "density": 0.8871
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 50,
+            "density": 0.7937
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 43,
+            "density": 0.6825
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 49,
+            "density": 0.7903
+          }
+        ]
+      },
+      "result_len": 62,
+      "result_nnz": 49,
+      "result_density": 0.7903
+    },
+    "sparse": {
+      "power": {
+        "ring_calls": 80,
+        "mul_pair_products": 95451,
+        "div_pair_updates": 5340,
+        "peak_terms": 108,
+        "per_bit": [
+          {
+            "bit": 1,
+            "terms": 5,
+            "max_exp": 4
+          },
+          {
+            "bit": 1,
+            "terms": 11,
+            "max_exp": 12
+          },
+          {
+            "bit": 1,
+            "terms": 28,
+            "max_exp": 28
+          },
+          {
+            "bit": 1,
+            "terms": 11,
+            "max_exp": 60
+          },
+          {
+            "bit": 1,
+            "terms": 49,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 49,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 13,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 33,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 48,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 56,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 46,
+            "max_exp": 59
+          },
+          {
+            "bit": 1,
+            "terms": 48,
+            "max_exp": 60
+          },
+          {
+            "bit": 1,
+            "terms": 49,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 50,
+            "max_exp": 60
+          },
+          {
+            "bit": 1,
+            "terms": 46,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 50,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 54,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 51,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 54,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 49,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 47,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 51,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 56,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 51,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 50,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 50,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 47,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 58,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 48,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 48,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 49,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 55,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 50,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 43,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 49,
+            "max_exp": 61
+          }
+        ],
+        "entry_conversion_scans": 69,
+        "entry_conversion_terms": 8,
+        "exit_buffer_cells": 62,
+        "exit_terms": 49
+      },
+      "result_terms": 49
+    },
+    "checks": {}
+  },
+  "A_mult_gf101": {
+    "name": "A_mult_gf101",
+    "p": 101,
+    "operation": "arithmetic",
+    "input": {
+      "a": {
+        "len": 129,
+        "nnz": 2,
+        "deg": 128
+      },
+      "b": {
+        "len": 129,
+        "nnz": 2,
+        "deg": 128
+      }
+    },
+    "dense": {
+      "multiply": {
+        "outer_zero_checks": 129,
+        "inner_iters": 258,
+        "field_mults": 258,
+        "output_cells": 257,
+        "peak_cells": 257
+      },
+      "product_len": 257,
+      "product_nnz": 4,
+      "product_density": 0.0156
+    },
+    "sparse": {
+      "multiply": {
+        "pair_products": 4,
+        "dict_touches": 4,
+        "output_terms": 4,
+        "peak_terms": 4
+      },
+      "entry_scan_cells": 258,
+      "exit_buffer_cells": 257,
+      "roundtrip_overhead_cells": 515,
+      "product_terms": 4
+    },
+    "checks": {}
+  },
+  "A_div_gf101": {
+    "name": "A_div_gf101",
+    "p": 101,
+    "operation": "divide",
+    "input": {
+      "a": {
+        "len": 129,
+        "nnz": 3,
+        "deg": 128
+      },
+      "b": {
+        "len": 96,
+        "nnz": 3,
+        "deg": 95
+      }
+    },
+    "dense": {
+      "divide": {
+        "elimination_steps": 2,
+        "inner_iters": 192,
+        "field_mults": 194,
+        "trim_scans": 225,
+        "peak_cells": 129,
+        "inv_mults": 1
+      },
+      "quotient_len": 34,
+      "remainder_len": 35,
+      "remainder_nnz": 4
+    },
+    "sparse": {
+      "divide": {
+        "elimination_steps": 2,
+        "pair_updates": 6,
+        "dict_touches": 6,
+        "inv_mults": 3,
+        "peak_terms": 4
+      },
+      "entry_scan_cells": 225,
+      "exit_buffer_cells": 69,
+      "roundtrip_overhead_cells": 294,
+      "remainder_terms": 4
+    },
+    "checks": {}
+  },
+  "A_power_gf101": {
+    "name": "A_power_gf101",
+    "p": 101,
+    "operation": "power",
+    "input": {
+      "base": {
+        "len": 129,
+        "nnz": 3,
+        "deg": 128,
+        "density": 0.0233
+      },
+      "modulus": {
+        "len": 96,
+        "nnz": 3,
+        "deg": 95
+      },
+      "exponent": 137438953471,
+      "exponent_bits": 37
+    },
+    "dense": {
+      "power": {
+        "ring_calls": 74,
+        "mul_field_mults": 462776,
+        "div_field_mults": 467152,
+        "mul_output_cells_peak": 189,
+        "peak_cells": 189,
+        "per_bit": [
+          {
+            "bit": 1,
+            "len": 48,
+            "nnz": 4,
+            "density": 0.0833
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 21,
+            "density": 0.2211
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 89,
+            "density": 0.9368
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 94,
+            "nnz": 92,
+            "density": 0.9787
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          }
+        ]
+      },
+      "result_len": 95,
+      "result_nnz": 93,
+      "result_density": 0.9789
+    },
+    "sparse": {
+      "power": {
+        "ring_calls": 74,
+        "mul_pair_products": 313294,
+        "div_pair_updates": 14448,
+        "peak_terms": 189,
+        "per_bit": [
+          {
+            "bit": 1,
+            "terms": 4,
+            "max_exp": 47
+          },
+          {
+            "bit": 1,
+            "terms": 21,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 89,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 92,
+            "max_exp": 93
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          }
+        ],
+        "entry_conversion_scans": 144,
+        "entry_conversion_terms": 7,
+        "exit_buffer_cells": 95,
+        "exit_terms": 93
+      },
+      "result_terms": 93
+    },
+    "checks": {}
+  },
+  "B_gcd_gf5": {
+    "name": "B_gcd_gf5",
+    "p": 5,
+    "operation": "gcd",
+    "input": {
+      "a": {
+        "len": 128,
+        "nnz": 108,
+        "deg": 127
+      },
+      "b": {
+        "len": 126,
+        "nnz": 100,
+        "deg": 125
+      }
+    },
+    "dense": {
+      "chain": [
+        {
+          "deg_left": 127,
+          "deg_right": 125,
+          "quotient_deg": 2,
+          "remainder_deg": 123,
+          "remainder_len": 124,
+          "remainder_nnz": 98,
+          "remainder_density": 0.7903,
+          "remainder_sparse_terms": 98
+        },
+        {
+          "deg_left": 125,
+          "deg_right": 123,
+          "quotient_deg": 2,
+          "remainder_deg": 121,
+          "remainder_len": 122,
+          "remainder_nnz": 99,
+          "remainder_density": 0.8115,
+          "remainder_sparse_terms": 99
+        },
+        {
+          "deg_left": 123,
+          "deg_right": 121,
+          "quotient_deg": 2,
+          "remainder_deg": 119,
+          "remainder_len": 120,
+          "remainder_nnz": 91,
+          "remainder_density": 0.7583,
+          "remainder_sparse_terms": 91
+        },
+        {
+          "deg_left": 121,
+          "deg_right": 119,
+          "quotient_deg": 2,
+          "remainder_deg": 117,
+          "remainder_len": 118,
+          "remainder_nnz": 91,
+          "remainder_density": 0.7712,
+          "remainder_sparse_terms": 91
+        },
+        {
+          "deg_left": 119,
+          "deg_right": 117,
+          "quotient_deg": 2,
+          "remainder_deg": 115,
+          "remainder_len": 116,
+          "remainder_nnz": 83,
+          "remainder_density": 0.7155,
+          "remainder_sparse_terms": 83
+        },
+        {
+          "deg_left": 117,
+          "deg_right": 115,
+          "quotient_deg": 2,
+          "remainder_deg": 113,
+          "remainder_len": 114,
+          "remainder_nnz": 80,
+          "remainder_density": 0.7018,
+          "remainder_sparse_terms": 80
+        },
+        {
+          "deg_left": 115,
+          "deg_right": 113,
+          "quotient_deg": 2,
+          "remainder_deg": 111,
+          "remainder_len": 112,
+          "remainder_nnz": 84,
+          "remainder_density": 0.75,
+          "remainder_sparse_terms": 84
+        },
+        {
+          "deg_left": 113,
+          "deg_right": 111,
+          "quotient_deg": 2,
+          "remainder_deg": 109,
+          "remainder_len": 110,
+          "remainder_nnz": 77,
+          "remainder_density": 0.7,
+          "remainder_sparse_terms": 77
+        },
+        {
+          "deg_left": 111,
+          "deg_right": 109,
+          "quotient_deg": 2,
+          "remainder_deg": 107,
+          "remainder_len": 108,
+          "remainder_nnz": 79,
+          "remainder_density": 0.7315,
+          "remainder_sparse_terms": 79
+        },
+        {
+          "deg_left": 109,
+          "deg_right": 107,
+          "quotient_deg": 2,
+          "remainder_deg": 105,
+          "remainder_len": 106,
+          "remainder_nnz": 84,
+          "remainder_density": 0.7925,
+          "remainder_sparse_terms": 84
+        },
+        {
+          "deg_left": 107,
+          "deg_right": 105,
+          "quotient_deg": 2,
+          "remainder_deg": 103,
+          "remainder_len": 104,
+          "remainder_nnz": 79,
+          "remainder_density": 0.7596,
+          "remainder_sparse_terms": 79
+        },
+        {
+          "deg_left": 105,
+          "deg_right": 103,
+          "quotient_deg": 2,
+          "remainder_deg": 101,
+          "remainder_len": 102,
+          "remainder_nnz": 82,
+          "remainder_density": 0.8039,
+          "remainder_sparse_terms": 82
+        },
+        {
+          "deg_left": 103,
+          "deg_right": 101,
+          "quotient_deg": 2,
+          "remainder_deg": 99,
+          "remainder_len": 100,
+          "remainder_nnz": 85,
+          "remainder_density": 0.85,
+          "remainder_sparse_terms": 85
+        },
+        {
+          "deg_left": 101,
+          "deg_right": 99,
+          "quotient_deg": 2,
+          "remainder_deg": 97,
+          "remainder_len": 98,
+          "remainder_nnz": 86,
+          "remainder_density": 0.8776,
+          "remainder_sparse_terms": 86
+        },
+        {
+          "deg_left": 99,
+          "deg_right": 97,
+          "quotient_deg": 2,
+          "remainder_deg": 95,
+          "remainder_len": 96,
+          "remainder_nnz": 74,
+          "remainder_density": 0.7708,
+          "remainder_sparse_terms": 74
+        },
+        {
+          "deg_left": 97,
+          "deg_right": 95,
+          "quotient_deg": 2,
+          "remainder_deg": 93,
+          "remainder_len": 94,
+          "remainder_nnz": 75,
+          "remainder_density": 0.7979,
+          "remainder_sparse_terms": 75
+        },
+        {
+          "deg_left": 95,
+          "deg_right": 93,
+          "quotient_deg": 2,
+          "remainder_deg": 91,
+          "remainder_len": 92,
+          "remainder_nnz": 78,
+          "remainder_density": 0.8478,
+          "remainder_sparse_terms": 78
+        },
+        {
+          "deg_left": 93,
+          "deg_right": 91,
+          "quotient_deg": 2,
+          "remainder_deg": 89,
+          "remainder_len": 90,
+          "remainder_nnz": 76,
+          "remainder_density": 0.8444,
+          "remainder_sparse_terms": 76
+        },
+        {
+          "deg_left": 91,
+          "deg_right": 89,
+          "quotient_deg": 2,
+          "remainder_deg": 87,
+          "remainder_len": 88,
+          "remainder_nnz": 74,
+          "remainder_density": 0.8409,
+          "remainder_sparse_terms": 74
+        },
+        {
+          "deg_left": 89,
+          "deg_right": 87,
+          "quotient_deg": 2,
+          "remainder_deg": 85,
+          "remainder_len": 86,
+          "remainder_nnz": 69,
+          "remainder_density": 0.8023,
+          "remainder_sparse_terms": 69
+        },
+        {
+          "deg_left": 87,
+          "deg_right": 85,
+          "quotient_deg": 2,
+          "remainder_deg": 83,
+          "remainder_len": 84,
+          "remainder_nnz": 64,
+          "remainder_density": 0.7619,
+          "remainder_sparse_terms": 64
+        },
+        {
+          "deg_left": 85,
+          "deg_right": 83,
+          "quotient_deg": 2,
+          "remainder_deg": 81,
+          "remainder_len": 82,
+          "remainder_nnz": 64,
+          "remainder_density": 0.7805,
+          "remainder_sparse_terms": 64
+        },
+        {
+          "deg_left": 83,
+          "deg_right": 81,
+          "quotient_deg": 2,
+          "remainder_deg": 79,
+          "remainder_len": 80,
+          "remainder_nnz": 67,
+          "remainder_density": 0.8375,
+          "remainder_sparse_terms": 67
+        },
+        {
+          "deg_left": 81,
+          "deg_right": 79,
+          "quotient_deg": 2,
+          "remainder_deg": 77,
+          "remainder_len": 78,
+          "remainder_nnz": 56,
+          "remainder_density": 0.7179,
+          "remainder_sparse_terms": 56
+        },
+        {
+          "deg_left": 79,
+          "deg_right": 77,
+          "quotient_deg": 2,
+          "remainder_deg": 75,
+          "remainder_len": 76,
+          "remainder_nnz": 61,
+          "remainder_density": 0.8026,
+          "remainder_sparse_terms": 61
+        },
+        {
+          "deg_left": 77,
+          "deg_right": 75,
+          "quotient_deg": 2,
+          "remainder_deg": 73,
+          "remainder_len": 74,
+          "remainder_nnz": 61,
+          "remainder_density": 0.8243,
+          "remainder_sparse_terms": 61
+        },
+        {
+          "deg_left": 75,
+          "deg_right": 73,
+          "quotient_deg": 2,
+          "remainder_deg": 71,
+          "remainder_len": 72,
+          "remainder_nnz": 60,
+          "remainder_density": 0.8333,
+          "remainder_sparse_terms": 60
+        },
+        {
+          "deg_left": 73,
+          "deg_right": 71,
+          "quotient_deg": 2,
+          "remainder_deg": 69,
+          "remainder_len": 70,
+          "remainder_nnz": 51,
+          "remainder_density": 0.7286,
+          "remainder_sparse_terms": 51
+        },
+        {
+          "deg_left": 71,
+          "deg_right": 69,
+          "quotient_deg": 2,
+          "remainder_deg": 67,
+          "remainder_len": 68,
+          "remainder_nnz": 54,
+          "remainder_density": 0.7941,
+          "remainder_sparse_terms": 54
+        },
+        {
+          "deg_left": 69,
+          "deg_right": 67,
+          "quotient_deg": 2,
+          "remainder_deg": 65,
+          "remainder_len": 66,
+          "remainder_nnz": 56,
+          "remainder_density": 0.8485,
+          "remainder_sparse_terms": 56
+        },
+        {
+          "deg_left": 67,
+          "deg_right": 65,
+          "quotient_deg": 2,
+          "remainder_deg": 63,
+          "remainder_len": 64,
+          "remainder_nnz": 53,
+          "remainder_density": 0.8281,
+          "remainder_sparse_terms": 53
+        },
+        {
+          "deg_left": 65,
+          "deg_right": 63,
+          "quotient_deg": 2,
+          "remainder_deg": 61,
+          "remainder_len": 62,
+          "remainder_nnz": 50,
+          "remainder_density": 0.8065,
+          "remainder_sparse_terms": 50
+        },
+        {
+          "deg_left": 63,
+          "deg_right": 61,
+          "quotient_deg": 2,
+          "remainder_deg": 59,
+          "remainder_len": 60,
+          "remainder_nnz": 51,
+          "remainder_density": 0.85,
+          "remainder_sparse_terms": 51
+        },
+        {
+          "deg_left": 61,
+          "deg_right": 59,
+          "quotient_deg": 2,
+          "remainder_deg": 57,
+          "remainder_len": 58,
+          "remainder_nnz": 47,
+          "remainder_density": 0.8103,
+          "remainder_sparse_terms": 47
+        },
+        {
+          "deg_left": 59,
+          "deg_right": 57,
+          "quotient_deg": 2,
+          "remainder_deg": 55,
+          "remainder_len": 56,
+          "remainder_nnz": 44,
+          "remainder_density": 0.7857,
+          "remainder_sparse_terms": 44
+        },
+        {
+          "deg_left": 57,
+          "deg_right": 55,
+          "quotient_deg": 2,
+          "remainder_deg": 53,
+          "remainder_len": 54,
+          "remainder_nnz": 38,
+          "remainder_density": 0.7037,
+          "remainder_sparse_terms": 38
+        },
+        {
+          "deg_left": 55,
+          "deg_right": 53,
+          "quotient_deg": 2,
+          "remainder_deg": 51,
+          "remainder_len": 52,
+          "remainder_nnz": 40,
+          "remainder_density": 0.7692,
+          "remainder_sparse_terms": 40
+        },
+        {
+          "deg_left": 53,
+          "deg_right": 51,
+          "quotient_deg": 2,
+          "remainder_deg": 49,
+          "remainder_len": 50,
+          "remainder_nnz": 31,
+          "remainder_density": 0.62,
+          "remainder_sparse_terms": 31
+        },
+        {
+          "deg_left": 51,
+          "deg_right": 49,
+          "quotient_deg": 2,
+          "remainder_deg": 47,
+          "remainder_len": 48,
+          "remainder_nnz": 41,
+          "remainder_density": 0.8542,
+          "remainder_sparse_terms": 41
+        },
+        {
+          "deg_left": 49,
+          "deg_right": 47,
+          "quotient_deg": 2,
+          "remainder_deg": 45,
+          "remainder_len": 46,
+          "remainder_nnz": 36,
+          "remainder_density": 0.7826,
+          "remainder_sparse_terms": 36
+        },
+        {
+          "deg_left": 47,
+          "deg_right": 45,
+          "quotient_deg": 2,
+          "remainder_deg": 43,
+          "remainder_len": 44,
+          "remainder_nnz": 36,
+          "remainder_density": 0.8182,
+          "remainder_sparse_terms": 36
+        },
+        {
+          "deg_left": 45,
+          "deg_right": 43,
+          "quotient_deg": 2,
+          "remainder_deg": 41,
+          "remainder_len": 42,
+          "remainder_nnz": 33,
+          "remainder_density": 0.7857,
+          "remainder_sparse_terms": 33
+        },
+        {
+          "deg_left": 43,
+          "deg_right": 41,
+          "quotient_deg": 2,
+          "remainder_deg": 39,
+          "remainder_len": 40,
+          "remainder_nnz": 29,
+          "remainder_density": 0.725,
+          "remainder_sparse_terms": 29
+        },
+        {
+          "deg_left": 41,
+          "deg_right": 39,
+          "quotient_deg": 2,
+          "remainder_deg": 37,
+          "remainder_len": 38,
+          "remainder_nnz": 34,
+          "remainder_density": 0.8947,
+          "remainder_sparse_terms": 34
+        },
+        {
+          "deg_left": 39,
+          "deg_right": 37,
+          "quotient_deg": 2,
+          "remainder_deg": 35,
+          "remainder_len": 36,
+          "remainder_nnz": 29,
+          "remainder_density": 0.8056,
+          "remainder_sparse_terms": 29
+        },
+        {
+          "deg_left": 37,
+          "deg_right": 35,
+          "quotient_deg": 2,
+          "remainder_deg": 33,
+          "remainder_len": 34,
+          "remainder_nnz": 29,
+          "remainder_density": 0.8529,
+          "remainder_sparse_terms": 29
+        },
+        {
+          "deg_left": 35,
+          "deg_right": 33,
+          "quotient_deg": 2,
+          "remainder_deg": 31,
+          "remainder_len": 32,
+          "remainder_nnz": 26,
+          "remainder_density": 0.8125,
+          "remainder_sparse_terms": 26
+        },
+        {
+          "deg_left": 33,
+          "deg_right": 31,
+          "quotient_deg": 2,
+          "remainder_deg": 29,
+          "remainder_len": 30,
+          "remainder_nnz": 22,
+          "remainder_density": 0.7333,
+          "remainder_sparse_terms": 22
+        },
+        {
+          "deg_left": 31,
+          "deg_right": 29,
+          "quotient_deg": 2,
+          "remainder_deg": 27,
+          "remainder_len": 28,
+          "remainder_nnz": 26,
+          "remainder_density": 0.9286,
+          "remainder_sparse_terms": 26
+        },
+        {
+          "deg_left": 29,
+          "deg_right": 27,
+          "quotient_deg": 2,
+          "remainder_deg": 25,
+          "remainder_len": 26,
+          "remainder_nnz": 23,
+          "remainder_density": 0.8846,
+          "remainder_sparse_terms": 23
+        },
+        {
+          "deg_left": 27,
+          "deg_right": 25,
+          "quotient_deg": 2,
+          "remainder_deg": 23,
+          "remainder_len": 24,
+          "remainder_nnz": 22,
+          "remainder_density": 0.9167,
+          "remainder_sparse_terms": 22
+        },
+        {
+          "deg_left": 25,
+          "deg_right": 23,
+          "quotient_deg": 2,
+          "remainder_deg": 21,
+          "remainder_len": 22,
+          "remainder_nnz": 18,
+          "remainder_density": 0.8182,
+          "remainder_sparse_terms": 18
+        },
+        {
+          "deg_left": 23,
+          "deg_right": 21,
+          "quotient_deg": 2,
+          "remainder_deg": 19,
+          "remainder_len": 20,
+          "remainder_nnz": 15,
+          "remainder_density": 0.75,
+          "remainder_sparse_terms": 15
+        },
+        {
+          "deg_left": 21,
+          "deg_right": 19,
+          "quotient_deg": 2,
+          "remainder_deg": 17,
+          "remainder_len": 18,
+          "remainder_nnz": 15,
+          "remainder_density": 0.8333,
+          "remainder_sparse_terms": 15
+        },
+        {
+          "deg_left": 19,
+          "deg_right": 17,
+          "quotient_deg": 2,
+          "remainder_deg": 15,
+          "remainder_len": 16,
+          "remainder_nnz": 8,
+          "remainder_density": 0.5,
+          "remainder_sparse_terms": 8
+        },
+        {
+          "deg_left": 17,
+          "deg_right": 15,
+          "quotient_deg": 2,
+          "remainder_deg": 13,
+          "remainder_len": 14,
+          "remainder_nnz": 11,
+          "remainder_density": 0.7857,
+          "remainder_sparse_terms": 11
+        },
+        {
+          "deg_left": 15,
+          "deg_right": 13,
+          "quotient_deg": 2,
+          "remainder_deg": 11,
+          "remainder_len": 12,
+          "remainder_nnz": 10,
+          "remainder_density": 0.8333,
+          "remainder_sparse_terms": 10
+        },
+        {
+          "deg_left": 13,
+          "deg_right": 11,
+          "quotient_deg": 2,
+          "remainder_deg": 9,
+          "remainder_len": 10,
+          "remainder_nnz": 6,
+          "remainder_density": 0.6,
+          "remainder_sparse_terms": 6
+        },
+        {
+          "deg_left": 11,
+          "deg_right": 9,
+          "quotient_deg": 2,
+          "remainder_deg": 7,
+          "remainder_len": 8,
+          "remainder_nnz": 7,
+          "remainder_density": 0.875,
+          "remainder_sparse_terms": 7
+        },
+        {
+          "deg_left": 9,
+          "deg_right": 7,
+          "quotient_deg": 2,
+          "remainder_deg": 5,
+          "remainder_len": 6,
+          "remainder_nnz": 4,
+          "remainder_density": 0.6667,
+          "remainder_sparse_terms": 4
+        },
+        {
+          "deg_left": 7,
+          "deg_right": 5,
+          "quotient_deg": 2,
+          "remainder_deg": 3,
+          "remainder_len": 4,
+          "remainder_nnz": 4,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 4
+        },
+        {
+          "deg_left": 5,
+          "deg_right": 3,
+          "quotient_deg": 2,
+          "remainder_deg": 1,
+          "remainder_len": 2,
+          "remainder_nnz": 2,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 2
+        },
+        {
+          "deg_left": 3,
+          "deg_right": 1,
+          "quotient_deg": 2,
+          "remainder_deg": 0,
+          "remainder_len": 1,
+          "remainder_nnz": 1,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 1
+        },
+        {
+          "deg_left": 1,
+          "deg_right": 0,
+          "quotient_deg": 1,
+          "remainder_deg": -1,
+          "remainder_len": 0,
+          "remainder_nnz": 0,
+          "remainder_density": 0.0,
+          "remainder_sparse_terms": 0
+        }
+      ],
+      "div_work": {
+        "div_inner_iters": 12098,
+        "div_field_mults": 12289,
+        "mul_field_mults": 0,
+        "trim_scans": 12288,
+        "peak_cells": 128
+      },
+      "gcd_deg": 0,
+      "gcd_len": 1,
+      "u_deg": 124,
+      "v_deg": 126
+    },
+    "sparse": {
+      "div_work": {
+        "div_pair_updates": 9536,
+        "mul_pair_products": 0,
+        "peak_terms": 108,
+        "entry_scan_cells": 254
+      },
+      "gcd_terms": 1
+    },
+    "checks": {
+      "gcd_monic_leading_one": true,
+      "chain_len_matches_construction": true
+    }
+  },
+  "B_div_gf5": {
+    "name": "B_div_gf5",
+    "p": 5,
+    "operation": "divide",
+    "input": {
+      "a": {
+        "len": 128,
+        "nnz": 108,
+        "deg": 127
+      },
+      "b": {
+        "len": 97,
+        "nnz": 97,
+        "deg": 96
+      }
+    },
+    "dense": {
+      "divide": {
+        "elimination_steps": 26,
+        "inner_iters": 2522,
+        "field_mults": 2548,
+        "trim_scans": 2905,
+        "peak_cells": 128,
+        "inv_mults": 1
+      },
+      "quotient_len": 32,
+      "remainder_len": 96,
+      "remainder_nnz": 80
+    },
+    "sparse": {
+      "divide": {
+        "elimination_steps": 26,
+        "pair_updates": 2522,
+        "dict_touches": 2522,
+        "inv_mults": 27,
+        "peak_terms": 108
+      },
+      "entry_scan_cells": 225,
+      "exit_buffer_cells": 128,
+      "roundtrip_overhead_cells": 353,
+      "remainder_terms": 80
+    },
+    "checks": {}
+  },
+  "B_power_gf5": {
+    "name": "B_power_gf5",
+    "p": 5,
+    "operation": "power",
+    "input": {
+      "base": {
+        "len": 97,
+        "nnz": 65,
+        "deg": 96,
+        "density": 0.6701
+      },
+      "modulus": {
+        "len": 64,
+        "nnz": 3,
+        "deg": 63
+      },
+      "exponent": 68719476735,
+      "exponent_bits": 36
+    },
+    "dense": {
+      "power": {
+        "ring_calls": 72,
+        "mul_field_mults": 223048,
+        "div_field_mults": 225745,
+        "mul_output_cells_peak": 125,
+        "peak_cells": 125,
+        "per_bit": [
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 62,
+            "density": 0.9841
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 51,
+            "density": 0.8226
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 40,
+            "density": 0.6349
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 52,
+            "density": 0.8387
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 43,
+            "density": 0.6935
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 49,
+            "density": 0.7778
+          },
+          {
+            "bit": 1,
+            "len": 62,
+            "nnz": 46,
+            "density": 0.7419
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 48,
+            "density": 0.7619
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 50,
+            "density": 0.7937
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 46,
+            "density": 0.7302
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 50,
+            "density": 0.7937
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 54,
+            "density": 0.8571
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 43,
+            "density": 0.6825
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 48,
+            "density": 0.7619
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 51,
+            "density": 0.8095
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 51,
+            "density": 0.8095
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 61,
+            "nnz": 48,
+            "density": 0.7869
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 51,
+            "density": 0.8095
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 55,
+            "density": 0.873
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 53,
+            "density": 0.8413
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 49,
+            "density": 0.7778
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 50,
+            "density": 0.7937
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 54,
+            "density": 0.8571
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 54,
+            "density": 0.8571
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 52,
+            "density": 0.8254
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 53,
+            "density": 0.8413
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 46,
+            "density": 0.7302
+          },
+          {
+            "bit": 1,
+            "len": 63,
+            "nnz": 53,
+            "density": 0.8413
+          }
+        ]
+      },
+      "result_len": 63,
+      "result_nnz": 53,
+      "result_density": 0.8413
+    },
+    "sparse": {
+      "power": {
+        "ring_calls": 72,
+        "mul_pair_products": 199900,
+        "div_pair_updates": 10419,
+        "peak_terms": 109,
+        "per_bit": [
+          {
+            "bit": 1,
+            "terms": 62,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 51,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 40,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 43,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 49,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 46,
+            "max_exp": 61
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 48,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 50,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 46,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 50,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 54,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 43,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 48,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 51,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 51,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 48,
+            "max_exp": 60
+          },
+          {
+            "bit": 1,
+            "terms": 51,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 55,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 53,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 49,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 50,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 54,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 54,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 52,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 53,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 46,
+            "max_exp": 62
+          },
+          {
+            "bit": 1,
+            "terms": 53,
+            "max_exp": 62
+          }
+        ],
+        "entry_conversion_scans": 127,
+        "entry_conversion_terms": 65,
+        "exit_buffer_cells": 63,
+        "exit_terms": 53
+      },
+      "result_terms": 53
+    },
+    "checks": {}
+  },
+  "B_gcd_gf101": {
+    "name": "B_gcd_gf101",
+    "p": 101,
+    "operation": "gcd",
+    "input": {
+      "a": {
+        "len": 128,
+        "nnz": 128,
+        "deg": 127
+      },
+      "b": {
+        "len": 126,
+        "nnz": 125,
+        "deg": 125
+      }
+    },
+    "dense": {
+      "chain": [
+        {
+          "deg_left": 127,
+          "deg_right": 125,
+          "quotient_deg": 2,
+          "remainder_deg": 123,
+          "remainder_len": 124,
+          "remainder_nnz": 124,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 124
+        },
+        {
+          "deg_left": 125,
+          "deg_right": 123,
+          "quotient_deg": 2,
+          "remainder_deg": 121,
+          "remainder_len": 122,
+          "remainder_nnz": 121,
+          "remainder_density": 0.9918,
+          "remainder_sparse_terms": 121
+        },
+        {
+          "deg_left": 123,
+          "deg_right": 121,
+          "quotient_deg": 2,
+          "remainder_deg": 119,
+          "remainder_len": 120,
+          "remainder_nnz": 117,
+          "remainder_density": 0.975,
+          "remainder_sparse_terms": 117
+        },
+        {
+          "deg_left": 121,
+          "deg_right": 119,
+          "quotient_deg": 2,
+          "remainder_deg": 117,
+          "remainder_len": 118,
+          "remainder_nnz": 117,
+          "remainder_density": 0.9915,
+          "remainder_sparse_terms": 117
+        },
+        {
+          "deg_left": 119,
+          "deg_right": 117,
+          "quotient_deg": 2,
+          "remainder_deg": 115,
+          "remainder_len": 116,
+          "remainder_nnz": 115,
+          "remainder_density": 0.9914,
+          "remainder_sparse_terms": 115
+        },
+        {
+          "deg_left": 117,
+          "deg_right": 115,
+          "quotient_deg": 2,
+          "remainder_deg": 113,
+          "remainder_len": 114,
+          "remainder_nnz": 114,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 114
+        },
+        {
+          "deg_left": 115,
+          "deg_right": 113,
+          "quotient_deg": 2,
+          "remainder_deg": 111,
+          "remainder_len": 112,
+          "remainder_nnz": 111,
+          "remainder_density": 0.9911,
+          "remainder_sparse_terms": 111
+        },
+        {
+          "deg_left": 113,
+          "deg_right": 111,
+          "quotient_deg": 2,
+          "remainder_deg": 109,
+          "remainder_len": 110,
+          "remainder_nnz": 110,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 110
+        },
+        {
+          "deg_left": 111,
+          "deg_right": 109,
+          "quotient_deg": 2,
+          "remainder_deg": 107,
+          "remainder_len": 108,
+          "remainder_nnz": 106,
+          "remainder_density": 0.9815,
+          "remainder_sparse_terms": 106
+        },
+        {
+          "deg_left": 109,
+          "deg_right": 107,
+          "quotient_deg": 2,
+          "remainder_deg": 105,
+          "remainder_len": 106,
+          "remainder_nnz": 106,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 106
+        },
+        {
+          "deg_left": 107,
+          "deg_right": 105,
+          "quotient_deg": 2,
+          "remainder_deg": 103,
+          "remainder_len": 104,
+          "remainder_nnz": 103,
+          "remainder_density": 0.9904,
+          "remainder_sparse_terms": 103
+        },
+        {
+          "deg_left": 105,
+          "deg_right": 103,
+          "quotient_deg": 2,
+          "remainder_deg": 101,
+          "remainder_len": 102,
+          "remainder_nnz": 101,
+          "remainder_density": 0.9902,
+          "remainder_sparse_terms": 101
+        },
+        {
+          "deg_left": 103,
+          "deg_right": 101,
+          "quotient_deg": 2,
+          "remainder_deg": 99,
+          "remainder_len": 100,
+          "remainder_nnz": 99,
+          "remainder_density": 0.99,
+          "remainder_sparse_terms": 99
+        },
+        {
+          "deg_left": 101,
+          "deg_right": 99,
+          "quotient_deg": 2,
+          "remainder_deg": 97,
+          "remainder_len": 98,
+          "remainder_nnz": 97,
+          "remainder_density": 0.9898,
+          "remainder_sparse_terms": 97
+        },
+        {
+          "deg_left": 99,
+          "deg_right": 97,
+          "quotient_deg": 2,
+          "remainder_deg": 95,
+          "remainder_len": 96,
+          "remainder_nnz": 95,
+          "remainder_density": 0.9896,
+          "remainder_sparse_terms": 95
+        },
+        {
+          "deg_left": 97,
+          "deg_right": 95,
+          "quotient_deg": 2,
+          "remainder_deg": 93,
+          "remainder_len": 94,
+          "remainder_nnz": 93,
+          "remainder_density": 0.9894,
+          "remainder_sparse_terms": 93
+        },
+        {
+          "deg_left": 95,
+          "deg_right": 93,
+          "quotient_deg": 2,
+          "remainder_deg": 91,
+          "remainder_len": 92,
+          "remainder_nnz": 91,
+          "remainder_density": 0.9891,
+          "remainder_sparse_terms": 91
+        },
+        {
+          "deg_left": 93,
+          "deg_right": 91,
+          "quotient_deg": 2,
+          "remainder_deg": 89,
+          "remainder_len": 90,
+          "remainder_nnz": 90,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 90
+        },
+        {
+          "deg_left": 91,
+          "deg_right": 89,
+          "quotient_deg": 2,
+          "remainder_deg": 87,
+          "remainder_len": 88,
+          "remainder_nnz": 84,
+          "remainder_density": 0.9545,
+          "remainder_sparse_terms": 84
+        },
+        {
+          "deg_left": 89,
+          "deg_right": 87,
+          "quotient_deg": 2,
+          "remainder_deg": 85,
+          "remainder_len": 86,
+          "remainder_nnz": 84,
+          "remainder_density": 0.9767,
+          "remainder_sparse_terms": 84
+        },
+        {
+          "deg_left": 87,
+          "deg_right": 85,
+          "quotient_deg": 2,
+          "remainder_deg": 83,
+          "remainder_len": 84,
+          "remainder_nnz": 84,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 84
+        },
+        {
+          "deg_left": 85,
+          "deg_right": 83,
+          "quotient_deg": 2,
+          "remainder_deg": 81,
+          "remainder_len": 82,
+          "remainder_nnz": 80,
+          "remainder_density": 0.9756,
+          "remainder_sparse_terms": 80
+        },
+        {
+          "deg_left": 83,
+          "deg_right": 81,
+          "quotient_deg": 2,
+          "remainder_deg": 79,
+          "remainder_len": 80,
+          "remainder_nnz": 80,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 80
+        },
+        {
+          "deg_left": 81,
+          "deg_right": 79,
+          "quotient_deg": 2,
+          "remainder_deg": 77,
+          "remainder_len": 78,
+          "remainder_nnz": 78,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 78
+        },
+        {
+          "deg_left": 79,
+          "deg_right": 77,
+          "quotient_deg": 2,
+          "remainder_deg": 75,
+          "remainder_len": 76,
+          "remainder_nnz": 76,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 76
+        },
+        {
+          "deg_left": 77,
+          "deg_right": 75,
+          "quotient_deg": 2,
+          "remainder_deg": 73,
+          "remainder_len": 74,
+          "remainder_nnz": 74,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 74
+        },
+        {
+          "deg_left": 75,
+          "deg_right": 73,
+          "quotient_deg": 2,
+          "remainder_deg": 71,
+          "remainder_len": 72,
+          "remainder_nnz": 72,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 72
+        },
+        {
+          "deg_left": 73,
+          "deg_right": 71,
+          "quotient_deg": 2,
+          "remainder_deg": 69,
+          "remainder_len": 70,
+          "remainder_nnz": 70,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 70
+        },
+        {
+          "deg_left": 71,
+          "deg_right": 69,
+          "quotient_deg": 2,
+          "remainder_deg": 67,
+          "remainder_len": 68,
+          "remainder_nnz": 68,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 68
+        },
+        {
+          "deg_left": 69,
+          "deg_right": 67,
+          "quotient_deg": 2,
+          "remainder_deg": 65,
+          "remainder_len": 66,
+          "remainder_nnz": 65,
+          "remainder_density": 0.9848,
+          "remainder_sparse_terms": 65
+        },
+        {
+          "deg_left": 67,
+          "deg_right": 65,
+          "quotient_deg": 2,
+          "remainder_deg": 63,
+          "remainder_len": 64,
+          "remainder_nnz": 63,
+          "remainder_density": 0.9844,
+          "remainder_sparse_terms": 63
+        },
+        {
+          "deg_left": 65,
+          "deg_right": 63,
+          "quotient_deg": 2,
+          "remainder_deg": 61,
+          "remainder_len": 62,
+          "remainder_nnz": 61,
+          "remainder_density": 0.9839,
+          "remainder_sparse_terms": 61
+        },
+        {
+          "deg_left": 63,
+          "deg_right": 61,
+          "quotient_deg": 2,
+          "remainder_deg": 59,
+          "remainder_len": 60,
+          "remainder_nnz": 60,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 60
+        },
+        {
+          "deg_left": 61,
+          "deg_right": 59,
+          "quotient_deg": 2,
+          "remainder_deg": 57,
+          "remainder_len": 58,
+          "remainder_nnz": 56,
+          "remainder_density": 0.9655,
+          "remainder_sparse_terms": 56
+        },
+        {
+          "deg_left": 59,
+          "deg_right": 57,
+          "quotient_deg": 2,
+          "remainder_deg": 55,
+          "remainder_len": 56,
+          "remainder_nnz": 56,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 56
+        },
+        {
+          "deg_left": 57,
+          "deg_right": 55,
+          "quotient_deg": 2,
+          "remainder_deg": 53,
+          "remainder_len": 54,
+          "remainder_nnz": 54,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 54
+        },
+        {
+          "deg_left": 55,
+          "deg_right": 53,
+          "quotient_deg": 2,
+          "remainder_deg": 51,
+          "remainder_len": 52,
+          "remainder_nnz": 51,
+          "remainder_density": 0.9808,
+          "remainder_sparse_terms": 51
+        },
+        {
+          "deg_left": 53,
+          "deg_right": 51,
+          "quotient_deg": 2,
+          "remainder_deg": 49,
+          "remainder_len": 50,
+          "remainder_nnz": 50,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 50
+        },
+        {
+          "deg_left": 51,
+          "deg_right": 49,
+          "quotient_deg": 2,
+          "remainder_deg": 47,
+          "remainder_len": 48,
+          "remainder_nnz": 48,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 48
+        },
+        {
+          "deg_left": 49,
+          "deg_right": 47,
+          "quotient_deg": 2,
+          "remainder_deg": 45,
+          "remainder_len": 46,
+          "remainder_nnz": 46,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 46
+        },
+        {
+          "deg_left": 47,
+          "deg_right": 45,
+          "quotient_deg": 2,
+          "remainder_deg": 43,
+          "remainder_len": 44,
+          "remainder_nnz": 44,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 44
+        },
+        {
+          "deg_left": 45,
+          "deg_right": 43,
+          "quotient_deg": 2,
+          "remainder_deg": 41,
+          "remainder_len": 42,
+          "remainder_nnz": 42,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 42
+        },
+        {
+          "deg_left": 43,
+          "deg_right": 41,
+          "quotient_deg": 2,
+          "remainder_deg": 39,
+          "remainder_len": 40,
+          "remainder_nnz": 40,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 40
+        },
+        {
+          "deg_left": 41,
+          "deg_right": 39,
+          "quotient_deg": 2,
+          "remainder_deg": 37,
+          "remainder_len": 38,
+          "remainder_nnz": 35,
+          "remainder_density": 0.9211,
+          "remainder_sparse_terms": 35
+        },
+        {
+          "deg_left": 39,
+          "deg_right": 37,
+          "quotient_deg": 2,
+          "remainder_deg": 35,
+          "remainder_len": 36,
+          "remainder_nnz": 36,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 36
+        },
+        {
+          "deg_left": 37,
+          "deg_right": 35,
+          "quotient_deg": 2,
+          "remainder_deg": 33,
+          "remainder_len": 34,
+          "remainder_nnz": 34,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 34
+        },
+        {
+          "deg_left": 35,
+          "deg_right": 33,
+          "quotient_deg": 2,
+          "remainder_deg": 31,
+          "remainder_len": 32,
+          "remainder_nnz": 32,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 32
+        },
+        {
+          "deg_left": 33,
+          "deg_right": 31,
+          "quotient_deg": 2,
+          "remainder_deg": 29,
+          "remainder_len": 30,
+          "remainder_nnz": 29,
+          "remainder_density": 0.9667,
+          "remainder_sparse_terms": 29
+        },
+        {
+          "deg_left": 31,
+          "deg_right": 29,
+          "quotient_deg": 2,
+          "remainder_deg": 27,
+          "remainder_len": 28,
+          "remainder_nnz": 28,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 28
+        },
+        {
+          "deg_left": 29,
+          "deg_right": 27,
+          "quotient_deg": 2,
+          "remainder_deg": 25,
+          "remainder_len": 26,
+          "remainder_nnz": 26,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 26
+        },
+        {
+          "deg_left": 27,
+          "deg_right": 25,
+          "quotient_deg": 2,
+          "remainder_deg": 23,
+          "remainder_len": 24,
+          "remainder_nnz": 24,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 24
+        },
+        {
+          "deg_left": 25,
+          "deg_right": 23,
+          "quotient_deg": 2,
+          "remainder_deg": 21,
+          "remainder_len": 22,
+          "remainder_nnz": 22,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 22
+        },
+        {
+          "deg_left": 23,
+          "deg_right": 21,
+          "quotient_deg": 2,
+          "remainder_deg": 19,
+          "remainder_len": 20,
+          "remainder_nnz": 20,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 20
+        },
+        {
+          "deg_left": 21,
+          "deg_right": 19,
+          "quotient_deg": 2,
+          "remainder_deg": 17,
+          "remainder_len": 18,
+          "remainder_nnz": 18,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 18
+        },
+        {
+          "deg_left": 19,
+          "deg_right": 17,
+          "quotient_deg": 2,
+          "remainder_deg": 15,
+          "remainder_len": 16,
+          "remainder_nnz": 15,
+          "remainder_density": 0.9375,
+          "remainder_sparse_terms": 15
+        },
+        {
+          "deg_left": 17,
+          "deg_right": 15,
+          "quotient_deg": 2,
+          "remainder_deg": 13,
+          "remainder_len": 14,
+          "remainder_nnz": 14,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 14
+        },
+        {
+          "deg_left": 15,
+          "deg_right": 13,
+          "quotient_deg": 2,
+          "remainder_deg": 11,
+          "remainder_len": 12,
+          "remainder_nnz": 12,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 12
+        },
+        {
+          "deg_left": 13,
+          "deg_right": 11,
+          "quotient_deg": 2,
+          "remainder_deg": 9,
+          "remainder_len": 10,
+          "remainder_nnz": 10,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 10
+        },
+        {
+          "deg_left": 11,
+          "deg_right": 9,
+          "quotient_deg": 2,
+          "remainder_deg": 7,
+          "remainder_len": 8,
+          "remainder_nnz": 8,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 8
+        },
+        {
+          "deg_left": 9,
+          "deg_right": 7,
+          "quotient_deg": 2,
+          "remainder_deg": 5,
+          "remainder_len": 6,
+          "remainder_nnz": 6,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 6
+        },
+        {
+          "deg_left": 7,
+          "deg_right": 5,
+          "quotient_deg": 2,
+          "remainder_deg": 3,
+          "remainder_len": 4,
+          "remainder_nnz": 4,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 4
+        },
+        {
+          "deg_left": 5,
+          "deg_right": 3,
+          "quotient_deg": 2,
+          "remainder_deg": 1,
+          "remainder_len": 2,
+          "remainder_nnz": 2,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 2
+        },
+        {
+          "deg_left": 3,
+          "deg_right": 1,
+          "quotient_deg": 2,
+          "remainder_deg": 0,
+          "remainder_len": 1,
+          "remainder_nnz": 1,
+          "remainder_density": 1.0,
+          "remainder_sparse_terms": 1
+        },
+        {
+          "deg_left": 1,
+          "deg_right": 0,
+          "quotient_deg": 1,
+          "remainder_deg": -1,
+          "remainder_len": 0,
+          "remainder_nnz": 0,
+          "remainder_density": 0.0,
+          "remainder_sparse_terms": 0
+        }
+      ],
+      "div_work": {
+        "div_inner_iters": 12098,
+        "div_field_mults": 12289,
+        "mul_field_mults": 0,
+        "trim_scans": 12288,
+        "peak_cells": 128
+      },
+      "gcd_deg": 0,
+      "gcd_len": 1,
+      "u_deg": 124,
+      "v_deg": 126
+    },
+    "sparse": {
+      "div_work": {
+        "div_pair_updates": 11990,
+        "mul_pair_products": 0,
+        "peak_terms": 128,
+        "entry_scan_cells": 254
+      },
+      "gcd_terms": 1
+    },
+    "checks": {
+      "gcd_monic_leading_one": true,
+      "chain_len_matches_construction": true
+    }
+  },
+  "B_div_gf101": {
+    "name": "B_div_gf101",
+    "p": 101,
+    "operation": "divide",
+    "input": {
+      "a": {
+        "len": 128,
+        "nnz": 128,
+        "deg": 127
+      },
+      "b": {
+        "len": 97,
+        "nnz": 97,
+        "deg": 96
+      }
+    },
+    "dense": {
+      "divide": {
+        "elimination_steps": 32,
+        "inner_iters": 3104,
+        "field_mults": 3136,
+        "trim_scans": 3600,
+        "peak_cells": 128,
+        "inv_mults": 1
+      },
+      "quotient_len": 32,
+      "remainder_len": 96,
+      "remainder_nnz": 96
+    },
+    "sparse": {
+      "divide": {
+        "elimination_steps": 32,
+        "pair_updates": 3104,
+        "dict_touches": 3104,
+        "inv_mults": 33,
+        "peak_terms": 128
+      },
+      "entry_scan_cells": 225,
+      "exit_buffer_cells": 128,
+      "roundtrip_overhead_cells": 353,
+      "remainder_terms": 96
+    },
+    "checks": {}
+  },
+  "B_power_gf101": {
+    "name": "B_power_gf101",
+    "p": 101,
+    "operation": "power",
+    "input": {
+      "base": {
+        "len": 94,
+        "nnz": 94,
+        "deg": 93,
+        "density": 1.0
+      },
+      "modulus": {
+        "len": 96,
+        "nnz": 3,
+        "deg": 95
+      },
+      "exponent": 8589934591,
+      "exponent_bits": 33
+    },
+    "dense": {
+      "power": {
+        "ring_calls": 66,
+        "mul_field_mults": 567383,
+        "div_field_mults": 575501,
+        "mul_output_cells_peak": 189,
+        "peak_cells": 189,
+        "per_bit": [
+          {
+            "bit": 1,
+            "len": 94,
+            "nnz": 94,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 94,
+            "nnz": 94,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 92,
+            "density": 0.9684
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 92,
+            "density": 0.9684
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 93,
+            "density": 0.9789
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 95,
+            "density": 1.0
+          },
+          {
+            "bit": 1,
+            "len": 95,
+            "nnz": 94,
+            "density": 0.9895
+          }
+        ]
+      },
+      "result_len": 95,
+      "result_nnz": 94,
+      "result_density": 0.9895
+    },
+    "sparse": {
+      "power": {
+        "ring_calls": 66,
+        "mul_pair_products": 564399,
+        "div_pair_updates": 17799,
+        "peak_terms": 189,
+        "per_bit": [
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 93
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 93
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 92,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 92,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 93,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 95,
+            "max_exp": 94
+          },
+          {
+            "bit": 1,
+            "terms": 94,
+            "max_exp": 94
+          }
+        ],
+        "entry_conversion_scans": 190,
+        "entry_conversion_terms": 97,
+        "exit_buffer_cells": 95,
+        "exit_terms": 94
+      },
+      "result_terms": 94
+    },
+    "checks": {}
+  }
+}
