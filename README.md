@@ -23,8 +23,9 @@ API：`GET /anvil/v1/samples` 提供样例。`POST /anvil/v1/run` 接收 `p`、`
 ```sh
 python3 -m compileall -q polyanvil examples
 python3 -m examples.walk all
+python3 -m examples.evidence
 ```
 
-验证入口使用真实 HTTP 服务、临时监听端口及合成输入，覆盖正常和拒绝路径。自动化测试套件留待后续独立工作，目前不包含测试目录。
+验证入口使用真实 HTTP 服务、临时监听端口及合成输入，覆盖正常和拒绝路径。`examples/evidence.py` 演示计算状态、证据收集与操作层的边界：同一套内核在不同调用范围内实际收集的记录及节省的中间空间。自动化测试套件留待后续独立工作，目前不包含测试目录。
 
 浏览器中的 JSON 整数请使用 JavaScript 安全整数范围；服务接口可接收更大的整数并在指定域内归约。

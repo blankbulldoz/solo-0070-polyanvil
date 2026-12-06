@@ -8,7 +8,8 @@ def multiplicity(field, raw):
     object_fields(raw, ('poly',))
     poly = parse(field, raw['poly'])
     derivative = differentiate(field, poly)
-    common, _, _, _ = extended(field, poly, derivative)
+    # 重因子判定只需要公因式本身：同一扩展公因式实现，不进入任何证据范围
+    common, _, _ = extended(field, poly, derivative)
     if not poly:
         status = 'zero'
     elif len(poly) == 1:
