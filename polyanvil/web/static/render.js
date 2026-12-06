@@ -5,7 +5,11 @@ const names = {
   gcd: '首一公因式', u: '线性组合系数 U', v: '线性组合系数 V',
   combination: '线性组合成立', divides: '整除成立', rows: '求值记录',
   degree_bound: '次数上界', matches: '输入约束符合', derivative: '形式导数',
-  common: '公因式', status: '重数判定', residue: '标准余式', modulus: '合并模'
+  common: '公因式', status: '重数判定', residue: '标准余式', modulus: '合并模',
+  chain: '共享平方链证据', items: '各指数完成记录', base: '归约底数',
+  budget: '乘法预算', multiplications_used: '实际余式环乘法数',
+  budget_remaining: '剩余预算', completed: '已完成指数数',
+  required_total: '必需指数总数', required_completed: '已完成必需指数数'
 };
 const states = {
   zero: '零多项式', constant: '非零常数', inseparable: '导数为零',

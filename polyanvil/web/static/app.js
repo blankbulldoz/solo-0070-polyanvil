@@ -5,7 +5,7 @@ const byId = id => document.getElementById(id);
 const labels = {
   normalize: '标准化', arithmetic: '加减乘', divide: '带余除法',
   gcd: '扩展公因式', evaluate: '多点求值', interpolate: '点值插值',
-  multiplicity: '重因子判定', power: '余式幂', crt: '互素模合并'
+  multiplicity: '重因子判定', power: '余式幂', power_batch: '预算批量余式幂', crt: '互素模合并'
 };
 let samples, selected = 'gcd', current, baseline, running = false;
 
