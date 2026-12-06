@@ -7,7 +7,10 @@ SAMPLES = {
     'interpolate': (7, {'points':[[0,2],[1,6],[3,4]]}),
     'multiplicity': (3, {'poly':[2,0,0,1]}),
     'power': (5, {'base':[0,1], 'modulus':[2,0,1], 'exponent':17}),
-    'crt': (5, {'constraints':[{'modulus':[4,1],'residue':[2]}, {'modulus':[3,1],'residue':[4]}]})
+    'crt': (5, {'constraints':[{'modulus':[4,1],'residue':[2]}, {'modulus':[3,1],'residue':[4]}]}),
+    'hermite': (5, {'degree':2, 'observations':[{'x':2, 'order':0, 'value':1},
+                                                {'x':7, 'order':1, 'value':3},
+                                                {'x':7, 'order':2, 'value':4}]})
 }
 
 

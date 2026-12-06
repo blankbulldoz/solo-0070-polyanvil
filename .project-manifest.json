@@ -34,10 +34,11 @@
     {
       "id": "sampling",
       "name": "点值与重建",
-      "responsibility": "沿坐标求值、逐点建立插值基",
+      "responsibility": "沿坐标求值、逐点建立插值基、按展开阶数求解高阶点约束",
       "paths": [
         "polyanvil/algebra/evaluate.py",
-        "polyanvil/algebra/interpolate.py"
+        "polyanvil/algebra/interpolate.py",
+        "polyanvil/algebra/hermite.py"
       ]
     },
     {
@@ -59,6 +60,7 @@
         "polyanvil/service/points.py",
         "polyanvil/service/congruences.py",
         "polyanvil/service/engine.py",
+        "polyanvil/service/observations.py",
         "polyanvil/service/samples.py",
         "polyanvil/operations/basic.py",
         "polyanvil/operations/division.py",
@@ -68,7 +70,8 @@
         "polyanvil/operations/multiplicity.py",
         "polyanvil/operations/residue_power.py",
         "polyanvil/operations/congruence.py",
-        "polyanvil/operations/normalization.py"
+        "polyanvil/operations/normalization.py",
+        "polyanvil/operations/hermite.py"
       ]
     },
     {
@@ -226,6 +229,27 @@
         "POST /anvil/v1/run · interpolate",
         "已处理坐标处的基为零才能维持旧约束",
         "次数界内唯一多项式及修正"
+      ]
+    },
+    {
+      "id": "hermite",
+      "name": "高阶点约束",
+      "entry": "POST /anvil/v1/run · hermite",
+      "success": "次数上限内的唯一、多解与无解均带可核对证据",
+      "failure": "阶数、坐标或值不合法时拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "arithmetic",
+        "sampling",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk hermite",
+      "steps": [
+        "POST /anvil/v1/run · hermite",
+        "展开系数按 Hasse 导数解释，不依赖阶乘逆元",
+        "每项观测由结果逐条复算，多解给出零残差自由方向，无解给出组合为零而加权值非零的权重"
       ]
     },
     {

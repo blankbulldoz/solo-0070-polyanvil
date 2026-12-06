@@ -4,13 +4,23 @@ const names = {
   steps: '过程证据', identity: '除法恒等式成立', remainder_bound: '余式次数符合约束',
   gcd: '首一公因式', u: '线性组合系数 U', v: '线性组合系数 V',
   combination: '线性组合成立', divides: '整除成立', rows: '求值记录',
-  degree_bound: '次数上界', matches: '输入约束符合', derivative: '形式导数',
-  common: '公因式', status: '重数判定', residue: '标准余式', modulus: '合并模'
+  degree_bound: '次数上限', matches: '全部观测成立', derivative: '形式导数',
+  common: '公因式', status: '状态', residue: '标准余式', modulus: '合并模',
+  rank: '约束秩', dimension: '自由度', checks: '逐条校验',
+  freedom: '自由度证据', weights: '矛盾权重', functional: '合并系数行',
+  support: '涉及记录', terms: '矛盾记录', partner: '偏移对照'
 };
 const states = {
   zero: '零多项式', constant: '非零常数', inseparable: '导数为零',
-  squarefree: '无重因子', repeated: '有重因子'
+  squarefree: '无重因子', repeated: '有重因子',
+  unique: '唯一解', multiple: '多解', inconsistent: '无解'
 };
+
+function display(key, value) {
+  if (typeof value === 'string' && states[value]) return states[value];
+  if (typeof value === 'string' && key === 'status') return value;
+  return JSON.stringify(value);
+}
 
 export function render(result, host) {
   host.className = 'result-grid';
@@ -32,8 +42,8 @@ export function render(result, host) {
     } else {
       const content = document.createElement('div');
       content.className = 'value';
-      content.textContent = typeof value === 'boolean' ? (value ? '成立' : '不成立') :
-        (typeof value === 'string' && states[value]) || JSON.stringify(value);
+      const text = typeof value === 'boolean' ? (value ? '成立' : '不成立') : display(key, value);
+      content.textContent = text;
       box.append(content);
     }
     host.append(box);

@@ -1,5 +1,5 @@
 from polyanvil.algebra.errors import InputError
-from polyanvil.algebra.poly import parse
+from polyanvil.algebra.poly import parse, MAX_DEGREE
 
 
 def object_fields(obj, expected):
@@ -21,4 +21,16 @@ def scalars(field, values):
 def integer(value, low, high):
     if type(value) is not int or not low <= value <= high:
         raise InputError(f'整数必须在 {low} 至 {high} 之间')
+    return value
+
+
+def degree_bound(value):
+    if type(value) is not int or not 0 <= value <= MAX_DEGREE:
+        raise InputError('次数上限必须是 0 至 128 之间的整数')
+    return value
+
+
+def degree_bound(value):
+    if type(value) is not int or not 0 <= value <= MAX_DEGREE:
+        raise InputError('次数上限必须是 0 至 128 之间的整数')
     return value
