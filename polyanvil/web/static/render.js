@@ -5,11 +5,14 @@ const names = {
   gcd: '首一公因式', u: '线性组合系数 U', v: '线性组合系数 V',
   combination: '线性组合成立', divides: '整除成立', rows: '求值记录',
   degree_bound: '次数上界', matches: '输入约束符合', derivative: '形式导数',
-  common: '公因式', status: '重数判定', residue: '标准余式', modulus: '合并模'
+  common: '公因式', status: '重数判定', residue: '标准余式', modulus: '合并模',
+  coefficient: '首项系数', factors: '首一不可约因子', remainder: '剩余未分解部分',
+  pending: '未决片段', budget: '工作预算', recombines: '乘积还原成立'
 };
 const states = {
   zero: '零多项式', constant: '非零常数', inseparable: '导数为零',
-  squarefree: '无重因子', repeated: '有重因子'
+  squarefree: '无重因子', repeated: '有重因子',
+  factored: '完全分解', partial: '预算内部分分解'
 };
 
 export function render(result, host) {

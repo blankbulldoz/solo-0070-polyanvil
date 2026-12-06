@@ -40,6 +40,10 @@
       "command": "python3 -m examples.walk multiplicity"
     },
     {
+      "workflow_id": "factor",
+      "command": "python3 -m examples.walk factor"
+    },
+    {
       "workflow_id": "power",
       "command": "python3 -m examples.walk power"
     },

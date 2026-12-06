@@ -43,11 +43,12 @@
     {
       "id": "modular",
       "name": "余式环",
-      "responsibility": "模归约、二进制幂与互素模合并",
+      "responsibility": "模归约、二进制幂、互素模合并与预算内不可约分解",
       "paths": [
         "polyanvil/algebra/quotient.py",
         "polyanvil/algebra/power.py",
-        "polyanvil/algebra/crt.py"
+        "polyanvil/algebra/crt.py",
+        "polyanvil/algebra/factor.py"
       ]
     },
     {
@@ -68,7 +69,8 @@
         "polyanvil/operations/multiplicity.py",
         "polyanvil/operations/residue_power.py",
         "polyanvil/operations/congruence.py",
-        "polyanvil/operations/normalization.py"
+        "polyanvil/operations/normalization.py",
+        "polyanvil/operations/factorization.py"
       ]
     },
     {
@@ -290,6 +292,28 @@
         "POST /anvil/v1/run · crt",
         "模首一化和校验共同决定互素合并",
         "合并结果满足每项同余"
+      ]
+    },
+    {
+      "id": "factor",
+      "name": "不可约因子分解",
+      "entry": "POST /anvil/v1/run · factor",
+      "success": "首一因子及重数乘积还原",
+      "failure": "负预算拒绝",
+      "module_ids": [
+        "transport",
+        "field",
+        "arithmetic",
+        "structure",
+        "modular",
+        "service",
+        "proof"
+      ],
+      "verification": "python3 -m examples.walk factor",
+      "steps": [
+        "POST /anvil/v1/run · factor",
+        "预算只计量余式环乘法与候选因子检查",
+        "首一因子及重数乘积还原"
       ]
     },
     {

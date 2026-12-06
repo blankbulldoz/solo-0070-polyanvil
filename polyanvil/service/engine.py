@@ -4,6 +4,7 @@ from polyanvil.operations.basic import arithmetic
 from polyanvil.operations.division import division
 from polyanvil.operations.euclid import euclid
 from polyanvil.operations.evaluation import evaluation
+from polyanvil.operations.factorization import factorization
 from polyanvil.operations.reconstruct import reconstruction
 from polyanvil.operations.multiplicity import multiplicity
 from polyanvil.operations.residue_power import residue_power
@@ -14,7 +15,8 @@ from .inputs import object_fields
 
 OPERATIONS = {'normalize': normalization, 'arithmetic': arithmetic, 'divide': division,
               'gcd': euclid, 'evaluate': evaluation, 'interpolate': reconstruction,
-              'multiplicity': multiplicity, 'power': residue_power, 'crt': congruence}
+              'multiplicity': multiplicity, 'power': residue_power, 'crt': congruence,
+              'factor': factorization}
 
 
 def run(request):
