@@ -54,6 +54,37 @@ def walkthrough(port, name):
         assert result['poly'] == [2,1,3] and result['matches']
         assert run('interpolate',args={'points':[[3,4],[0,2],[1,6]]}) == run('interpolate')
         run('interpolate',7,{'points':[[1,2],[8,3]]},422)
+        # 显式给出 n-1 次数界与零错误预算时，结果与经典插值一致；
+        # 未知字段与越界限制仍被拒绝。
+        assert run('interpolate',7,{'points':[[0,2],[1,6],[3,4]],
+                                    'max_degree':2,'max_errors':0})['result']['poly'] == [2,1,3]
+        run('interpolate',7,{'points':[[0,2]],'max_degree':129},422)
+        run('interpolate',7,{'points':[[0,2]],'max_errors':2},422)
+        run('interpolate',7,{'points':[[0,2]],'unexpected':1},422)
+    elif name == 'interpolate_robust':
+        from examples.robust_cases import ROBUST_KEYS, assert_case, build_request
+        receipts = {}
+        for key in ROBUST_KEYS:
+            receipt = call(port, 'run', build_request(key))
+            assert_case(key, receipt)
+            # 新运算结果同样走凭证完整复算与比对。
+            assert call(port, 'verify', receipt) == receipt
+            receipts[key] = receipt
+        # 同一参数重复提交，凭证身份逐位确定。
+        assert call(port, 'run', build_request('interpolate_noisy'))['receipt_id'] == \
+               receipts['interpolate_noisy']['receipt_id']
+        # 默认预算下的大组合输入不得给出虚假的唯一/无解结论。
+        big = build_request('interpolate_budget')
+        big['arguments'] = {k: v for k, v in big['arguments'].items() if k != 'budget_ticks'}
+        big_result = call(port, 'run', big)['result']
+        assert big_result['status'] == 'budget_limited' and big_result['candidates']
+        assert big_result['proven'] is False
+        # 只有次数限制、不填错误预算时，缺省 E=0 的约束插值仍可判定。
+        constrained = call(port, 'run', {'p': 7, 'operation': 'interpolate',
+                                         'arguments': {'points': [[0, 0], [1, 1], [2, 0]],
+                                                       'max_degree': 1}})['result']
+        assert constrained['status'] == 'none'
+        print('interpolate_robust: 多解/唯一含错/无解/预算受限/凭证复算与确定性通过')
     elif name == 'multiplicity':
         assert run('multiplicity')['result']['status'] == 'inseparable'
         assert run('multiplicity', 5, {'poly':[1,2,1]})['result']['status'] == 'repeated'
@@ -84,7 +115,8 @@ def walkthrough(port, name):
 
 
 if __name__ == '__main__':
-    names = ['normalize','arithmetic','divide','gcd','evaluate','interpolate','multiplicity','power','crt','verify','compare']
+    names = ['normalize','arithmetic','divide','gcd','evaluate','interpolate',
+             'interpolate_robust','multiplicity','power','crt','verify','compare']
     chosen = sys.argv[1] if len(sys.argv) > 1 else 'all'
     with create_server(0) as server:
         thread = Thread(target=server.serve_forever,daemon=True)

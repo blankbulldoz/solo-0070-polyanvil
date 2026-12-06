@@ -7,6 +7,22 @@ const labels = {
   gcd: '扩展公因式', evaluate: '多点求值', interpolate: '点值插值',
   multiplicity: '重因子判定', power: '余式幂', crt: '互素模合并'
 };
+// 含错插值的工作面场景，键对应 /anvil/v1/samples 中的样例。
+const INTERP_PRESETS = [
+  {key: 'interpolate', label: '经典三点（不填限制）'},
+  {key: 'interpolate_ambiguous', label: 'GF7 点数不足·多解'},
+  {key: 'interpolate_noisy_gf7', label: 'GF7 七点一错·唯一'},
+  {key: 'interpolate_noisy', label: 'GF11 八点两错·唯一'},
+  {key: 'interpolate_many_low_errors', label: '多样本·低错误预算'},
+  {key: 'interpolate_few_many_errors', label: '少样本·高错误预算'},
+  {key: 'interpolate_none', label: '无解·覆盖判定'},
+  {key: 'interpolate_budget', label: '预算受限·保留候选'}
+];
+const LIMIT_FIELDS = [
+  ['max-degree', 'max_degree'],
+  ['max-errors', 'max_errors'],
+  ['budget-ticks', 'budget_ticks']
+];
 let samples, selected = 'gcd', current, baseline, running = false;
 
 function parseArguments(text) {
@@ -29,6 +45,51 @@ function controls() {
   byId('compare').disabled = !(current && baseline);
 }
 
+function syncLimitFields() {
+  let args;
+  try {
+    args = JSON.parse(byId('arguments').value);
+  } catch {
+    return;
+  }
+  if (!args || typeof args !== 'object') return;
+  for (const [inputId, key] of LIMIT_FIELDS) {
+    byId(inputId).value = Number.isInteger(args[key]) ? args[key] : '';
+  }
+}
+
+function syncArgumentsFromLimits() {
+  let args;
+  try {
+    args = JSON.parse(byId('arguments').value);
+  } catch {
+    status('参数 JSON 格式错误，限制未写入', true);
+    return;
+  }
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    status('参数必须是 JSON 对象', true);
+    return;
+  }
+  for (const [inputId, key] of LIMIT_FIELDS) {
+    const raw = byId(inputId).value.trim();
+    if (raw === '') {
+      delete args[key];
+      continue;
+    }
+    const value = Number(raw);
+    if (!Number.isInteger(value)) {
+      status(`限制 ${key} 必须是整数`, true);
+      return;
+    }
+    args[key] = value;
+  }
+  byId('arguments').value = JSON.stringify(args, null, 2);
+}
+
+function showInterpOptions(visible) {
+  byId('interp-options').hidden = !visible;
+}
+
 function select(operation) {
   selected = operation;
   for (const button of byId('operations').children) {
@@ -37,13 +98,33 @@ function select(operation) {
   const item = samples[operation];
   byId('prime').value = item.p;
   byId('arguments').value = JSON.stringify(item.arguments, null, 2);
+  showInterpOptions(operation === 'interpolate');
+  syncLimitFields();
   status('样例已载入');
+}
+
+function loadSampleKey(key) {
+  const item = samples[key];
+  if (!item) {
+    status('未知样例：' + key, true);
+    return;
+  }
+  selected = item.operation;
+  for (const button of byId('operations').children) {
+    button.classList.toggle('active', button.dataset.operation === selected);
+  }
+  byId('prime').value = item.p;
+  byId('arguments').value = JSON.stringify(item.arguments, null, 2);
+  showInterpOptions(selected === 'interpolate');
+  syncLimitFields();
+  status('场景已载入：' + key);
+  execute();
 }
 
 function show(receipt) {
   current = receipt;
   byId('identity').textContent = '凭证 ' + receipt.receipt_id.slice(0, 14);
-  render(receipt.result, byId('result'));
+  render(receipt.result, byId('result'), receipt);
   controls();
 }
 
@@ -76,6 +157,20 @@ async function boot() {
       button.onclick = () => select(key);
       byId('operations').append(button);
     }
+    const presetHost = byId('interp-presets');
+    for (const preset of INTERP_PRESETS) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'preset-btn';
+      button.textContent = preset.label;
+      button.title = '载入样例 ' + preset.key;
+      button.onclick = () => loadSampleKey(preset.key);
+      presetHost.append(button);
+    }
+    for (const [inputId] of LIMIT_FIELDS) {
+      byId(inputId).addEventListener('input', syncArgumentsFromLimits);
+    }
+    byId('arguments').addEventListener('input', syncLimitFields);
     select(selected);
     await execute();
   } catch (error) {

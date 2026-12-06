@@ -36,6 +36,14 @@
       "command": "python3 -m examples.walk interpolate"
     },
     {
+      "workflow_id": "interpolate_robust",
+      "command": "python3 -m examples.walk interpolate_robust"
+    },
+    {
+      "workflow_id": "robust_cases",
+      "command": "python3 -m examples.robust_cases"
+    },
+    {
       "workflow_id": "multiplicity",
       "command": "python3 -m examples.walk multiplicity"
     },

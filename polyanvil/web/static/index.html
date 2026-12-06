@@ -2,6 +2,16 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>系数砧 · 精确多项式引擎</title><link rel="stylesheet" href="/style.css"></head>
 <body><header><span class="mark">∑</span><div><h1>系数砧</h1><p>有限域多项式计算工作面</p></div><span class="tag">精确整数运算</span></header>
-<main><nav id="operations" aria-label="计算类型"></nav><section class="work"><article class="panel input"><div class="section-head"><h2>计算输入</h2><button id="sample">恢复样例</button></div><label for="prime">素数域特征 p</label><input id="prime" type="number" min="2" max="1009"><label for="arguments">参数（JSON，系数从常数项开始）</label><textarea id="arguments" spellcheck="false"></textarea><button class="primary" id="run">执行计算 <span>→</span></button><p id="status" role="status"></p><div class="note">零多项式为 []。域中整数按 p 归约，凭证包含规范输入与完整计算证据。</div></article>
+<main><nav id="operations" aria-label="计算类型"></nav><section class="work"><article class="panel input"><div class="section-head"><h2>计算输入</h2><button id="sample">恢复样例</button></div><label for="prime">素数域特征 p</label><input id="prime" type="number" min="2" max="1009"><label for="arguments">参数（JSON，系数从常数项开始）</label><textarea id="arguments" spellcheck="false"></textarea>
+<div id="interp-options" class="interp-options" hidden>
+  <div class="limit-grid">
+    <div class="limit-field"><label for="max-degree">最高次数 <code>max_degree</code></label><input id="max-degree" type="number" min="0" max="128" step="1" placeholder="留空 = n-1"><small>候选多项式次数上界（0–128）</small></div>
+    <div class="limit-field"><label for="max-errors">允许错误点数 <code>max_errors</code></label><input id="max-errors" type="number" min="0" max="128" step="1" placeholder="留空 = 0"><small>允许与观测不符的点数（0–n）</small></div>
+    <div class="limit-field"><label for="budget-ticks">搜索预算 <code>budget_ticks</code></label><input id="budget-ticks" type="number" min="256" max="20000000" step="256" placeholder="留空 = 2000000"><small>确定性计算 tick 上限</small></div>
+  </div>
+  <div class="preset-row" id="interp-presets"></div>
+  <p class="note">填写任一限制即进入含错候选搜索：仍使用归约后互异坐标，求出满足次数与错误点数限制的候选；唯一时给出实际不一致点与核对，多解时给出至少两组不同结果，无解时给出覆盖性依据；预算耗尽则保留已找到候选并标注 budget_limited。三项全部留空时保持原点点值插值语义。</p>
+</div>
+<button class="primary" id="run">执行计算 <span>→</span></button><p id="status" role="status"></p><div class="note">零多项式为 []。域中整数按 p 归约，凭证包含规范输入与完整计算证据。</div></article>
 <article class="panel result"><div class="section-head"><h2>运算结果</h2><span id="identity">等待计算</span></div><div id="result" class="empty">执行计算后展示标准形、余式或过程证据。</div><div class="actions"><button id="pin" disabled>设为对照基准</button><button id="download" disabled>导出凭证</button></div></article></section>
 <section class="panel evidence"><div class="section-head"><h2>凭证复算与对照</h2><span id="baseline">未设置基准</span></div><div class="actions"><label class="file">选择计算凭证<input type="file" id="upload" accept="application/json,.json"></label><button id="compare" disabled>与当前结果对照</button></div><pre id="comparison">可选择凭证进行复算，或将当前结果设为对照基准。</pre></section></main><script type="module" src="/app.js"></script></body></html>
